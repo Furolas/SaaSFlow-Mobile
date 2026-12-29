@@ -25,3 +25,9 @@ M01.2 yerleşim kararının yerini bağımsız Mobil-SaaS deposu aldı. On iki b
 - Kök ve Android .gitignore kuralları kontrol edildi. `git check-ignore` derleme çıktısını, Dart önbelleğini ve Android local.properties dosyasını doğruladı.
 - Genel `flutter build apk --debug` komutu, ARMv7 Flutter motoru indirmesinde ağ zaman aşımı nedeniyle yeniden denemeden sonra kod 1 ile sonlandı. `flutter build apk --debug --target-platform android-x64` geçici Kotlin indirme hatasından sonra başarılı oldu (kod 0). Emülatör için teslim APK'sı `build/app/outputs/flutter-apk/app-debug.apk` (63.115.162 bayt).
 - `flutter run --no-resident -d emulator-5556 --use-application-binary=build/app/outputs/flutter-apk/app-debug.apk` başarılı (kod 0). Android ön plandaki etkinliği com.saasflow.saasflow_mobile/.MainActivity olarak bildirdi ve UI Automator başlangıç ekranında SaaSFlow erişilebilirlik etiketini okudu.
+
+## 2026-12-30 · M03 SaaSFlow mobil tasarım sistemi
+
+Merkezi Material 3 teması lib/app/theme.dart, on iki ortak bileşen lib/app/components.dart ve geçici dört sekmeli galeri lib/app/preview.dart içinde oluşturuldu. app.dart galeriyi açar. UI kılavuzu güncellendi ve görev docs/prompts/03-design-system.md altında kaydedildi. Ayrı CRM referans görseline erişilemediği için kullanıcı paleti ve yüzey kuralları esas alındı. Önizleme yerel bileşen durumları kullanır.
+
+Dart biçimlendirmesi sekiz dosyada tamamlandı. Flutter analyze temiz ve flutter test sonucu 3/3 geçti. test/design_preview_test.dart arama, durum geçişleri, tekrar deneme, 320 piksel genişlikte iki kat yazı ölçeği, klavye ve onay/iptal davranışını sınar. Android 17 Pixel_4 emülatöründe flutter run --no-resident -d emulator-5556 başarılı. Koyu özet ile açık form ekran görüntüleri incelendi. Açık form için Android durum çubuğu ikon kontrastı düzenlendi. Mevcut SDK ve paketlerle derlendi.

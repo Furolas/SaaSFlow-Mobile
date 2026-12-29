@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'preview.dart';
+import 'theme.dart';
+
 class SaaSFlowApp extends StatelessWidget {
   const SaaSFlowApp({super.key});
 
@@ -8,10 +11,8 @@ class SaaSFlowApp extends StatelessWidget {
     return MaterialApp(
       title: 'SaaSFlow',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true),
-      home: const Scaffold(
-        body: SafeArea(child: Center(child: Text('SaaSFlow'))),
-      ),
+      theme: AppTheme.dark,
+      home: const DesignPreview(),
     );
   }
 }
