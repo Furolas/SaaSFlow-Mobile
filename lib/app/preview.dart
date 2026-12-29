@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../features/health/health_check.dart';
 import 'components.dart';
 import 'theme.dart';
 
@@ -210,6 +211,8 @@ class _DesignPreviewState extends State<DesignPreview> {
                               ),
                               _ => const EmptyState('Gösterilecek öğe yok.'),
                             },
+                            const SizedBox(height: 16),
+                            const HealthCheck(),
                           ],
                         },
                       ],

@@ -31,3 +31,13 @@ M01.2 yerleşim kararının yerini bağımsız Mobil-SaaS deposu aldı. On iki b
 Merkezi Material 3 teması lib/app/theme.dart, on iki ortak bileşen lib/app/components.dart ve geçici dört sekmeli galeri lib/app/preview.dart içinde oluşturuldu. app.dart galeriyi açar. UI kılavuzu güncellendi ve görev docs/prompts/03-design-system.md altında kaydedildi. Ayrı CRM referans görseline erişilemediği için kullanıcı paleti ve yüzey kuralları esas alındı. Önizleme yerel bileşen durumları kullanır.
 
 Dart biçimlendirmesi sekiz dosyada tamamlandı. Flutter analyze temiz ve flutter test sonucu 3/3 geçti. test/design_preview_test.dart arama, durum geçişleri, tekrar deneme, 320 piksel genişlikte iki kat yazı ölçeği, klavye ve onay/iptal davranışını sınar. Android 17 Pixel_4 emülatöründe flutter run --no-resident -d emulator-5556 başarılı. Koyu özet ile açık form ekran görüntüleri incelendi. Açık form için Android durum çubuğu ikon kontrastı düzenlendi. Mevcut SDK ve paketlerle derlendi.
+
+## 2026-12-30 · M04 REST API ve veri katmanı
+
+Görev docs/prompts/04-api-integration.md içinde kayıtlı. Dio 5.12.0 ve flutter_riverpod 3.5.0 eklendi. API_BASE_URL derleme tanımı development ve production adreslerini seçer. Varsayılan HTTPS adresi https://saasflow-api-jiz4.onrender.com/api/v1.
+
+lib/core/http/api_client.dart beş HTTP metodunu, JSON, isteğe bağlı Bearer ve iptali sağlar. Bağlantı/gönderim/yanıt zaman aşımı sırasıyla 20/30/90 saniyedir. İstemci yönlendirme izlemez, yazmayı otomatik tekrarlamaz ve istek içeriğini loglamaz. api_models.dart sayfa, kota, health, alan hatası ve ortak hata tiplerini içerir. lib/features/health altında repository, Riverpod sağlayıcıları ve More sekmesinden başlatılan sağlık kontrolü bulunur. Token okuyucu sonraki oturum katmanı için değiştirilebilir.
+
+flutter pub get başarılı. dart format lib test son kontrolünde 14 dosyada 0 değişiklik. flutter analyze sonucu “No issues found!” (11,9 sn). flutter test sonucu “+16: All tests passed!” (13 yeni API testi, 3 mevcut widget testi). İstemci testleri yerel Dio adaptörüyle yürütüldü.
+
+Canlı GET /health ilk denemelerde zaman aşımına uğradı (curl 90 saniyede 0 bayt). Sonraki istekte 14,5 saniyede HTTP 200 ve gerçek gövde {"status":"UP"} alındı. dart run tool/health_smoke.dart mobil HealthRepository üzerinden ayrıca “GET /health: UP” üretti (çıkış 0). Canlı ortamda yalnız herkese açık sağlık kontrolü çalıştırıldı.
