@@ -11,3 +11,17 @@ Kararlar: Android kaynakları mobile/, PDD docs/mobile/. Mobil kayıt dönen Ses
 ## 2026-12-29 · Ayrı mobil depo kararı
 
 M01.2 yerleşim kararının yerini bağımsız Mobil-SaaS deposu aldı. On iki belge docs/ dizinine kopyalandı ve ilk kopyaların SHA-256 değerleri kaynakla eşleşti. Paylaşılan kaynak bağlantıları YMG-SaaS revizyonuna sabitlendi. M02 Flutter kurulumunun çalışma dizini Mobil-SaaS köküdür. Bu taşıma sırasında Flutter kurulumu veya uygulama testi çalıştırılmadı.
+
+## 2026-12-29 · M02 Flutter Android kurulumu
+
+`git rev-parse --show-toplevel` ile Mobil-SaaS kökü doğrulandı. Başlangıçta `git status --short` boştu. `flutter create --platforms=android --org com.saasflow --project-name saasflow_mobile --no-pub .` ile Android iskeleti oluşturuldu.
+
+- Flutter 3.47.7 stable, Dart 3.13.5, Android SDK 37.0.0 ve OpenJDK 25.0.3 kullanıldı. `flutter doctor -v` Android araç zincirini ve lisansları doğruladı. Windows masaüstü hedefi için Visual Studio eksik.
+- `lib/main.dart` ve `lib/app/app.dart` minimal Material 3 başlangıç ekranını açıyor. `lib/core/config/api_config.dart` ortama ait HTTPS adresini `API_BASE_URL` derleme tanımından alıyor. Kullanım örneği README.md içinde. core ve features altında PDD'deki alanlar için dizinler ayrıldı.
+- Android Gradle dosyaları, MainActivity, manifestler ve kaynaklar oluşturuldu. Uygulama kimliği `com.saasflow.saasflow_mobile`, görünen ad SaaSFlow. Ana manifest INTERNET iznini içeriyor.
+- pubspec.yaml ve pubspec.lock ile çalışma zamanında Flutter SDK, geliştirmede SDK'dan flutter_test ve flutter_lints 6.0.0 kullanılıyor. `flutter pub get` başarılı. Dört geçişli paketin daha yeni sürümü mevcut SDK/paket kısıtlarının dışında. Dio, Riverpod, GoRouter ve Secure Storage ilk kullanılacakları faza bırakıldı.
+- `dart format lib test` dört dosyayı biçimlendirdi. İkinci kontrolde değişiklik sıfır. `flutter analyze` sorun bulmadı. `flutter test` başlangıç ekranındaki SaaSFlow metnini doğruladı (1 geçti).
+- `flutter devices` ilk kontrolde Android cihaz bulamadı. Çevrimdışı emulator-5554 için yeniden bağlantı denendi. İkinci yerel AVD Pixel_4 açılınca emulator-5556, Android 17 (API 37) olarak listelendi.
+- Kök ve Android .gitignore kuralları kontrol edildi. `git check-ignore` derleme çıktısını, Dart önbelleğini ve Android local.properties dosyasını doğruladı.
+- Genel `flutter build apk --debug` komutu, ARMv7 Flutter motoru indirmesinde ağ zaman aşımı nedeniyle yeniden denemeden sonra kod 1 ile sonlandı. `flutter build apk --debug --target-platform android-x64` geçici Kotlin indirme hatasından sonra başarılı oldu (kod 0). Emülatör için teslim APK'sı `build/app/outputs/flutter-apk/app-debug.apk` (63.115.162 bayt).
+- `flutter run --no-resident -d emulator-5556 --use-application-binary=build/app/outputs/flutter-apk/app-debug.apk` başarılı (kod 0). Android ön plandaki etkinliği com.saasflow.saasflow_mobile/.MainActivity olarak bildirdi ve UI Automator başlangıç ekranında SaaSFlow erişilebilirlik etiketini okudu.
