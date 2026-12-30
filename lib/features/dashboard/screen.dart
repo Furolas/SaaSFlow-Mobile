@@ -155,6 +155,21 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                   icon: const Icon(Icons.person_add_alt),
                                   label: const Text('Yeni müşteri'),
                                 ),
+                              if (user.permissions.contains('leads.read'))
+                                OutlinedButton.icon(
+                                  onPressed: () => context.go('/leads'),
+                                  icon: const Icon(Icons.flag_outlined),
+                                  label: const Text('Fırsatlar'),
+                                ),
+                              if (user.permissions.containsAll([
+                                'leads.create',
+                                'customers.read',
+                              ]))
+                                OutlinedButton.icon(
+                                  onPressed: () => context.push('/leads/new'),
+                                  icon: const Icon(Icons.add),
+                                  label: const Text('Yeni fırsat'),
+                                ),
                               if (profile)
                                 OutlinedButton.icon(
                                   onPressed: () => context.push('/profile'),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/components.dart';
 import '../../app/theme.dart';
+import '../leads/status.dart';
 import 'dashboard.dart';
 
 class Metrics extends StatelessWidget {
@@ -106,15 +107,6 @@ class Metrics extends StatelessWidget {
   }
 }
 
-const _colors = {
-  LeadStage.fresh: AppTheme.lime,
-  LeadStage.contacted: Color(0xffa499ff),
-  LeadStage.qualified: Color(0xff75cfff),
-  LeadStage.proposal: Color(0xffffc872),
-  LeadStage.won: Color(0xff48d9a6),
-  LeadStage.lost: Color(0xffff8888),
-};
-
 class _Ring extends CustomPainter {
   const _Ring(this.data);
   final Dashboard data;
@@ -140,7 +132,7 @@ class _Ring extends CustomPainter {
         angle + gap / 2,
         sweep - gap,
         false,
-        paint..color = _colors[entry.key]!,
+        paint..color = leadColors[entry.key]!,
       );
       angle += sweep;
     }
@@ -183,7 +175,7 @@ class LeadBreakdown extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Row(
               children: [
-                Icon(Icons.circle, size: 9, color: _colors[entry.key]),
+                Icon(Icons.circle, size: 9, color: leadColors[entry.key]),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

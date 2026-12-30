@@ -92,16 +92,22 @@ Future<bool> confirmDelete(
     ) ??
     false;
 
-void backToCustomers(BuildContext context) {
+void backToList(BuildContext context, String fallback) {
   if (context.canPop()) {
     context.pop();
   } else {
-    context.go('/customers');
+    context.go(fallback);
   }
 }
 
 class CustomerPage extends StatelessWidget {
-  const CustomerPage(this.title, this.child, {super.key});
+  const CustomerPage(
+    this.title,
+    this.child, {
+    super.key,
+    this.fallback = '/customers',
+  });
+  final String fallback;
   final String title;
   final Widget child;
   @override
@@ -109,7 +115,7 @@ class CustomerPage extends StatelessWidget {
     data: AppTheme.light,
     child: Scaffold(
       appBar: AppBar(
-        leading: BackButton(onPressed: () => backToCustomers(context)),
+        leading: BackButton(onPressed: () => backToList(context, fallback)),
         title: Text(title),
         backgroundColor: AppTheme.paper,
       ),

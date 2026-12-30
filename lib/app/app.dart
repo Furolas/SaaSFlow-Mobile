@@ -11,6 +11,9 @@ import '../features/customers/form.dart';
 import '../features/customers/list.dart';
 import '../features/customers/providers.dart';
 import '../features/dashboard/screen.dart';
+import '../features/leads/list.dart';
+import '../features/leads/detail.dart';
+import '../features/leads/form.dart';
 import 'components.dart';
 import 'preview.dart';
 import 'theme.dart';
@@ -34,6 +37,18 @@ const menu = {
 bool allowed(UserProfile user, String target) {
   if (target == 'more') return true;
   final permissions = user.permissions;
+  if (target == 'leads/new') {
+    return permissions.containsAll(['leads.create', 'customers.read']);
+  }
+  if (target.startsWith('leads/')) {
+    final parts = target.split('/');
+    return permissions.contains('leads.read') &&
+        RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(parts[1]) &&
+        (parts.length == 2 ||
+            (parts.length == 3 &&
+                parts.last == 'edit' &&
+                permissions.contains('leads.update')));
+  }
   if (target == 'customers/new') {
     return permissions.contains('customers.create');
   }
@@ -94,6 +109,9 @@ final routerProvider = Provider((ref) {
           builder: (_, _) => AuthScreen(register: register),
         ),
       for (final path in [
+        '/leads/new',
+        '/leads/:id/edit',
+        '/leads/:id',
         '/customers/new',
         '/customers/:id/edit',
         '/customers/:id',
@@ -172,6 +190,13 @@ class ProtectedShell extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final denied = target == 'denied' || !allowed(user, target);
+    if (!denied && target.startsWith('leads/')) {
+      final key = ValueKey((accountOf(user), target));
+      final parts = target.split('/');
+      if (target == 'leads/new') return LeadForm(user, key: key);
+      if (parts.length == 3) return LeadForm(user, id: parts[1], key: key);
+      return LeadDetail(user, parts[1], key: key);
+    }
     if (!denied && target.startsWith('customers/')) {
       final key = ValueKey((accountOf(user), target));
       final parts = target.split('/');
@@ -237,7 +262,13 @@ class ProtectedShell extends ConsumerWidget {
             ),
           ),
         Expanded(
-          child: section == AppDestination.customers
+          child: section == AppDestination.leads
+              ? LeadList(
+                  user,
+                  destinations(user),
+                  key: ValueKey(accountOf(user)),
+                )
+              : section == AppDestination.customers
               ? CustomerList(
                   user,
                   destinations(user),

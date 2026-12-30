@@ -1,16 +1,8 @@
 import '../../core/http/api_models.dart';
 
-enum LeadStage {
-  fresh('NEW', 'Yeni'),
-  contacted('CONTACTED', 'İletişim kuruldu'),
-  qualified('QUALIFIED', 'Nitelikli'),
-  proposal('PROPOSAL', 'Teklif'),
-  won('WON', 'Kazanıldı'),
-  lost('LOST', 'Kaybedildi');
+import '../leads/status.dart';
 
-  const LeadStage(this.code, this.label);
-  final String code, label;
-}
+typedef LeadStage = LeadStatus;
 
 enum Resource {
   users('Kullanıcılar'),
