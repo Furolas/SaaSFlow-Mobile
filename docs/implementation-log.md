@@ -60,3 +60,13 @@ S01 ve S02, POST /auth/login ve POST /auth/register yanıtındaki profili kullan
 - İlk testte çıkış sonrası önceki AsyncValue verisinin tutulduğu görüldü. Şirket ve kullanıcı anahtarlı otomatik kapanan sağlayıcıya geçildi. Çıkış, hesap değişimi ve izin kaybı testleri geçti.
 - dart format lib test son kontrolde 26 dosyada 0 değişiklik bildirdi. flutter analyze bulgu vermedi. flutter test -r expanded ile 31 mevcut ve test/dashboard_test.dart içindeki 10 yeni test geçti (41/41). flutter build apk --debug --no-pub başarılı. Son APK build/app/outputs/flutter-apk/app-debug.apk emülatöre kuruldu.
 - Canlı kontrol bir hesapla sınırlıydı. Şirket değişimi, boş CRM, hata, izinsiz erişim ve 320×640 ekranda iki kat yazı ölçeği test çiftleriyle denendi. Üretime deneme verisi eklenmedi.
+
+## M07 · Müşteriler ve müşteri notları · 30 Aralık 2026
+
+[Görev](prompts/07-customers.md) ve [modül sözleşmesi](modules/customers.md). Java CrmDtos, CustomerController, CustomerService, CustomerRepository, Pagination ve hata eşlemeleri incelendi. M03 bileşenleri, M04 Dio istemcisi, M05 oturum izinleri ve M06 özet sağlayıcısı kullanıldı.
+
+lib/features/customers altında models, repository, providers, widgets, list, detail, form ve notes dosyaları eklendi. Korumalı navigasyon ve Dashboard hızlı işlemleri gerçek müşteri rotalarına bağlandı. Dört müşteri izni ve üç not izni işlem bazında denetlenir. Not silme ayrıca yazarlık veya yönetici rolü gerektirir.
+
+- dart format lib test son çalıştırmada 35 dosya ve 0 değişiklik bildirdi. flutter analyze bulgu vermedi. flutter test -r expanded sonucu 55/55 başarılı. Önceki 41 senaryoya test/customers_test.dart içinde 14 test eklendi. İstekler yerel Dio adaptörüne yönlendirildi. Yetkiler, sekiz uç, arama, sayfalama, hata ve tekrar, iki tür 409, form ve not işlemleri, hesap izolasyonu, 320×640 ekranda 1,6 kat yazı ve klavye senaryosu geçti.
+- flutter build apk --debug --no-pub başarılı. build/app/outputs/flutter-apk/app-debug.apk Android API 34 emülatörüne kuruldu. Mevcut oturumla Dashboard kısayolları, müşteri listesi, ad araması, detay, boş notlar, oluşturma ve önceden doldurulmuş düzenleme formu incelendi. Açık detay kartında müşteri adının kontrastı düzeltildi ve son APK üzerinde doğrulandı.
+- Canlı müşteri ve not işlemleri yalnız GET ile sınandı. Yazma kabulü için onaylanmış ayrı test kayıtları bekleniyor. İki şirket ve iki farklı not yazarıyla canlı izolasyon, kota ve bağlı satış fırsatı çatışmaları bu kapsamdadır.

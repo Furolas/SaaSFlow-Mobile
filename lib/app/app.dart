@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/auth_screen.dart';
 import '../features/auth/models.dart';
 import '../features/auth/session.dart';
+import '../features/customers/detail.dart';
+import '../features/customers/form.dart';
+import '../features/customers/list.dart';
+import '../features/customers/providers.dart';
 import '../features/dashboard/screen.dart';
 import 'components.dart';
 import 'preview.dart';
@@ -29,6 +34,20 @@ const menu = {
 bool allowed(UserProfile user, String target) {
   if (target == 'more') return true;
   final permissions = user.permissions;
+  if (target == 'customers/new') {
+    return permissions.contains('customers.create');
+  }
+  if (target.startsWith('customers/')) {
+    final parts = target.split('/');
+    if (!permissions.contains('customers.read') ||
+        !RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(parts[1])) {
+      return false;
+    }
+    return parts.length == 2 ||
+        (parts.length == 3 &&
+            parts.last == 'edit' &&
+            permissions.contains('customers.update'));
+  }
   if (!permissions.contains('$target.read')) return false;
   return switch (target) {
     'roles' => permissions.contains('permissions.read'),
@@ -74,6 +93,15 @@ final routerProvider = Provider((ref) {
           path: register ? '/register' : '/login',
           builder: (_, _) => AuthScreen(register: register),
         ),
+      for (final path in [
+        '/customers/new',
+        '/customers/:id/edit',
+        '/customers/:id',
+      ])
+        GoRoute(
+          path: path,
+          builder: (_, state) => ProtectedShell(state.uri.path.substring(1)),
+        ),
       for (final target in [
         ...AppDestination.values.map((d) => d.name),
         ...menu.keys,
@@ -94,6 +122,10 @@ class RouterApp extends ConsumerWidget {
     title: 'SaaSFlow',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.dark,
+    builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: child!,
+    ),
     routerConfig: ref.watch(routerProvider),
   );
 }
@@ -140,6 +172,13 @@ class ProtectedShell extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final denied = target == 'denied' || !allowed(user, target);
+    if (!denied && target.startsWith('customers/')) {
+      final key = ValueKey((accountOf(user), target));
+      final parts = target.split('/');
+      if (target == 'customers/new') return CustomerForm(user, key: key);
+      if (parts.length == 3) return CustomerForm(user, id: parts[1], key: key);
+      return CustomerDetail(user, parts[1], key: key);
+    }
     final section = AppDestination.values
         .where((d) => d.name == target)
         .firstOrNull;
@@ -198,7 +237,13 @@ class ProtectedShell extends ConsumerWidget {
             ),
           ),
         Expanded(
-          child: section == AppDestination.dashboard
+          child: section == AppDestination.customers
+              ? CustomerList(
+                  user,
+                  destinations(user),
+                  key: ValueKey(accountOf(user)),
+                )
+              : section == AppDestination.dashboard
               ? DashboardScreen(user: user, destinations: destinations(user))
               : DesignPreview(
                   key: ValueKey(user.id),

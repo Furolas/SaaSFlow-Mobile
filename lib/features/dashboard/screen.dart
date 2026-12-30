@@ -142,6 +142,19 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             spacing: 8,
                             runSpacing: 8,
                             children: [
+                              if (user.permissions.contains('customers.read'))
+                                OutlinedButton.icon(
+                                  onPressed: () => context.go('/customers'),
+                                  icon: const Icon(Icons.people_outline),
+                                  label: const Text('Müşteriler'),
+                                ),
+                              if (user.permissions.contains('customers.create'))
+                                OutlinedButton.icon(
+                                  onPressed: () =>
+                                      context.push('/customers/new'),
+                                  icon: const Icon(Icons.person_add_alt),
+                                  label: const Text('Yeni müşteri'),
+                                ),
                               if (profile)
                                 OutlinedButton.icon(
                                   onPressed: () => context.push('/profile'),

@@ -36,6 +36,8 @@ final dashboardProvider = Provider.autoDispose<AsyncValue<Dashboard>>((ref) {
   return ref.watch(_summary(account));
 });
 
+void invalidateDashboard(Ref ref) => ref.invalidate(_summary);
+
 Future<void> refreshDashboard(WidgetRef ref) async {
   final account = ref.read(_account);
   if (account == null || ref.read(dashboardProvider).isLoading) return;
