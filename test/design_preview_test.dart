@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:saasflow_mobile/app/app.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saasflow_mobile/app/preview.dart';
 import 'package:saasflow_mobile/app/components.dart';
 
 void main() {
   testWidgets('Arama sonucu ve ekran durumları etkileşimlidir', (tester) async {
-    await tester.pumpWidget(const SaaSFlowApp());
+    await tester.pumpWidget(
+      const ProviderScope(child: MaterialApp(home: DesignPreview())),
+    );
     expect(find.byType(StatCard), findsOneWidget);
     await tester.tap(find.byTooltip('Customers'));
     await tester.pumpAndSettle();
@@ -34,7 +37,9 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await tester.pumpWidget(const SaaSFlowApp());
+    await tester.pumpWidget(
+      const ProviderScope(child: MaterialApp(home: DesignPreview())),
+    );
     await tester.tap(find.byTooltip('Leads'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(

@@ -6,13 +6,24 @@ import 'components.dart';
 import 'theme.dart';
 
 class DesignPreview extends StatefulWidget {
-  const DesignPreview({super.key});
+  const DesignPreview({
+    super.key,
+    this.destination,
+    this.onNavigate,
+    this.destinations = AppDestination.values,
+    this.menu,
+  });
+  final AppDestination? destination;
+  final ValueChanged<AppDestination>? onNavigate;
+  final List<AppDestination> destinations;
+  final Widget? menu;
   @override
   State<DesignPreview> createState() => _DesignPreviewState();
 }
 
 class _DesignPreviewState extends State<DesignPreview> {
-  var section = AppDestination.dashboard;
+  var localSection = AppDestination.dashboard;
+  AppDestination get section => widget.destination ?? localSection;
   final draft = TextEditingController();
   String query = '';
   var state = 'Boş';
@@ -25,8 +36,12 @@ class _DesignPreviewState extends State<DesignPreview> {
 
   void select(AppDestination next) {
     FocusManager.instance.primaryFocus?.unfocus();
+    if (widget.onNavigate != null) {
+      widget.onNavigate!(next);
+      return;
+    }
     setState(() {
-      section = next;
+      localSection = next;
       query = '';
     });
   }
@@ -56,7 +71,11 @@ class _DesignPreviewState extends State<DesignPreview> {
             return Scaffold(
               bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom > 0
                   ? null
-                  : AppBottomNavigation(selected: section, onChanged: select),
+                  : AppBottomNavigation(
+                      destinations: widget.destinations,
+                      selected: section,
+                      onChanged: select,
+                    ),
               body: SafeArea(
                 bottom: false,
                 child: Center(
@@ -88,7 +107,8 @@ class _DesignPreviewState extends State<DesignPreview> {
                           AppDestination.dashboard => 'Tasarım önizlemesi',
                           AppDestination.customers => 'Liste önizlemesi',
                           AppDestination.leads => 'Form önizlemesi',
-                          AppDestination.more => 'Ekran durumları',
+                          AppDestination.more =>
+                            widget.menu == null ? 'Ekran durumları' : 'Diğer',
                         }, style: theme.textTheme.headlineLarge),
                         const SizedBox(height: 24),
                         ...switch (section) {
@@ -131,10 +151,13 @@ class _DesignPreviewState extends State<DesignPreview> {
                             const SizedBox(height: 16),
                             const StatCard('Özet kartı'),
                             const SizedBox(height: 16),
-                            PrimaryButton(
-                              'Formu incele',
-                              onPressed: () => select(AppDestination.leads),
-                            ),
+                            if (widget.destinations.contains(
+                              AppDestination.leads,
+                            ))
+                              PrimaryButton(
+                                'Formu incele',
+                                onPressed: () => select(AppDestination.leads),
+                              ),
                           ],
                           AppDestination.customers => [
                             SearchField(
@@ -187,6 +210,7 @@ class _DesignPreviewState extends State<DesignPreview> {
                             ),
                           ],
                           AppDestination.more => [
+                            if (widget.menu != null) widget.menu!,
                             Wrap(
                               spacing: 8,
                               runSpacing: 8,

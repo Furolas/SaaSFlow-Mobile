@@ -14,6 +14,7 @@ class ApiClient {
   ApiClient({
     String baseUrl = apiBaseUrl,
     this.readToken,
+    this.onSessionError,
     HttpClientAdapter? adapter,
   }) : _dio = Dio(
          BaseOptions(
@@ -31,6 +32,7 @@ class ApiClient {
   }
   final Dio _dio;
   final TokenReader? readToken;
+  final Future<void> Function(String token, ApiFailure failure)? onSessionError;
 
   Future<Object?> request(
     ApiMethod method,
@@ -71,7 +73,13 @@ class ApiClient {
         } on FormatException {
           /* HTML or empty gateway response */
         }
-        throw ApiError.fromResponse(response.statusCode, data);
+        final error = ApiError.fromResponse(response.statusCode, data);
+        if (token != null &&
+            (error.kind == ApiFailure.unauthorized ||
+                error.kind == ApiFailure.forbidden)) {
+          await onSessionError?.call(token, error.kind);
+        }
+        throw error;
       }
       throw ApiError(switch (e.type) {
         DioExceptionType.connectionTimeout ||

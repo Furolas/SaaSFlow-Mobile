@@ -41,3 +41,13 @@ lib/core/http/api_client.dart beş HTTP metodunu, JSON, isteğe bağlı Bearer v
 flutter pub get başarılı. dart format lib test son kontrolünde 14 dosyada 0 değişiklik. flutter analyze sonucu “No issues found!” (11,9 sn). flutter test sonucu “+16: All tests passed!” (13 yeni API testi, 3 mevcut widget testi). İstemci testleri yerel Dio adaptörüyle yürütüldü.
 
 Canlı GET /health ilk denemelerde zaman aşımına uğradı (curl 90 saniyede 0 bayt). Sonraki istekte 14,5 saniyede HTTP 200 ve gerçek gövde {"status":"UP"} alındı. dart run tool/health_smoke.dart mobil HealthRepository üzerinden ayrıca “GET /health: UP” üretti (çıkış 0). Canlı ortamda yalnız herkese açık sağlık kontrolü çalıştırıldı.
+
+## M05 · Kimlik doğrulama ve yetkilendirme · 30 Aralık 2026
+
+[Görev ve kabul kriterleri](prompts/05-authentication.md) bu teslimatın faz sırasını belirler. Yerel YMG-SaaS 92ecdf4 revizyonunda IdentityDtos ve IdentityService incelendi. flutter_secure_storage 11.2.0 ve go_router 18.2.1 eklendi. Dio 5.12.0 ve flutter_riverpod 3.5.0 yeniden kullanıldı.
+
+S01 ve S02, POST /auth/login ve POST /auth/register yanıtındaki profili kullanır. Sadece erişim anahtarı güvenli depoya yazılır. Açılışta JWT süresi denetlenir ve GET /auth/me tamamlanana kadar içerik gizlenir. Süre dolumu veya korumalı 401 oturumu temizler. 403 profil yenilemesini bir kez tetikler. Ağ kesintisinde açılış yeniden denenebilir. More menüsünde profil, izinli hedefler ve tüm cihazları etkileyen onaylı POST /auth/logout yer alır. Uzak iptal doğrulanamazsa yerel temizlikten sonra uyarı gösterilir. M03 önizlemesi korumalıdır.
+
+- flutter pub get başarılı. dart format lib test son çalıştırmada 20 dosya taradı, değişiklik yok. flutter analyze bulgu vermedi. flutter test toplam 31/31 geçti. Önceki 16 senaryo korundu, iki önizleme testi doğrudan DesignPreview ile çalıştırıldı. test/auth_test.dart 15 yeni senaryoda yerel Dio adaptörü ve taklit güvenli depo kullandı.
+- flutter build apk --debug --no-pub ile build/app/outputs/flutter-apk/app-debug.apk üretildi. Android derlemesi Platform 35 ve CMake 3.22.1 kurdu. Pixel 3a API 34 x86_64 emülatöründe 1080×2220 çözünürlükte giriş, kayıt, parola tekrarı odağı ve klavye açıkken kaydırarak kayıt düğmesine erişim gözlendi.
+- Canlı GET /health ve kimlik bilgisiz GET /auth/me ilk 95 saniyede zaman aşımına uğradı. Tekrarda sırasıyla 200 UP ve 401 döndü. Üretimde hesap oluşturulmadı. Gerçek hesapla giriş, kayıt, güvenli depodan tekrar açılış ve iki cihazda iptal ayrılmış ortamda doğrulanmayı bekliyor.
