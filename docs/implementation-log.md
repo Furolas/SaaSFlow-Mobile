@@ -97,3 +97,44 @@ lib/features/customers altında models, repository, providers, widgets, list, de
 - dart format lib test son geçişte 57 dosya, 0 değişiklik. flutter analyze temiz. flutter test -r expanded ile 86 önceki ve 18 yeni test geçti (104/104). test/teams_test.dart yerel HTTP adaptörüyle sayfalama, DTO, yazma, hata, yetki, dar ekran ve hesap izolasyonunu sınadı.
 - flutter build apk --debug --no-pub başarılı. build/app/outputs/flutter-apk/app-debug.apk Android API 34 emülatörüne kuruldu. Diğer → Takımlar ve Dashboard → Ekip listesi üzerinden canlı GET /teams boş döndü. Dashboard ekip sayısı 0 ve kullanım 0/2 idi. Yeni ekip formu açılıp kaydetmeden kapatıldı.
 - Canlı ekip kimliği olmadığı için detay ve üye dizisi canlı doğrulanamadı. Test kaydı oluşturulmadı. Canlı CRUD ve üyelik kabulü ayrı bekliyor.
+
+## M11 · Abonelik, bildirimler, profil ve denetim
+
+[Görev](prompts/11-remaining-modules.md) · [Abonelik](modules/subscription.md) · [Bildirimler](modules/notifications.md) · [Profil](modules/profile.md) · [Denetim](modules/audit-logs.md)
+
+CrmDtos, IdentityDtos, SubscriptionService, ObservabilityService, IdentityService, RolePolicy ve Pagination kontrol edildi. lib/features/account içinde modeller, üç repository, sağlayıcılar, ortak sayfa ve dört ekran eklendi. Dashboard ve Diğer bağlantıları gerçek rotaları açar. Profil M05 oturumunu kullanır. Dashboard testindeki eski bildirim önizleme etiketi gerçek erişilebilirlik etiketiyle değiştirildi.
+
+### Navigasyon kontrolü
+
+GoRouter eşleşmesi ve açık/kapalı oturum yönlendirmesi test/account_test.dart içinde 19 hedef ve dört ek düzenleme yolu için kontrol edildi. İşlevler, API ve yetkiler ilgili modüllerin kodları ve testleri üzerinden incelendi. Oluşturma ve düzenleme aynı formdur.
+
+| Ekran | Rota | API ve erişim |
+|---|---|---|
+| S01 Giriş | /login | POST /auth/login, açık |
+| S02 Kayıt | /register | POST /auth/register, açık |
+| S03 Dashboard | /dashboard | GET /dashboard, dashboard.read |
+| S04 Müşteriler | /customers | GET /customers, customers.read |
+| S05 Müşteri detayı | /customers/:id | GET ve DELETE, notes işlemlerinde ilgili izin ve yazarlık |
+| S06 Müşteri formu | /customers/new ve /customers/:id/edit | POST ve PUT, customers.create veya okuma ve güncelleme |
+| S07 Fırsatlar | /leads | GET /leads, leads.read |
+| S08 Fırsat detayı | /leads/:id | GET ve DELETE, durum PATCH ve etkinlikler ilgili izinle |
+| S09 Fırsat formu | /leads/new ve /leads/:id/edit | POST ve PUT, create ile müşteri okuma veya read ve update |
+| S10 Kullanıcılar | /users | GET /users, users.read ve pasifleştirmede hedef kuralı |
+| S11 Kullanıcı formu | /users/new ve /users/:id/edit | POST ve PUT, users.create/update ve rol hiyerarşisi |
+| S12 Roller | /roles | GET /roles ve /permissions, izin değişimi OWNER ve roles.update |
+| S13 Ekipler | /teams | GET /teams, teams.read |
+| S14 Ekip detayı | /teams/:id | GET ve DELETE, üyeliklerde teams.members.manage, adaylarda users.read |
+| S15 Ekip formu | /teams/new ve /teams/:id/edit | POST ve PUT, teams.read ile create/update |
+| S16 Abonelik | /subscription | GET /plans ve /subscription, PUT için OWNER ve subscription.update |
+| S17 Bildirimler | /notifications | GET ve iki PATCH, notifications.read/update |
+| S18 Profil | /profile | GET ve PATCH /auth/me, profile.read/update, POST /auth/logout |
+| S19 Denetim | /audit | GET /audit-logs, audit.read ve OWNER/ADMIN |
+
+### Doğrulama
+
+- dart format lib test son geçişinde 65 dosya, 0 değişiklik. flutter analyze bulgu vermedi. flutter test -r expanded ile 104 mevcut ve 20 yeni test geçti (124/124). Yazma istekleri yerel Dio adaptörüyle sınandı.
+- flutter build apk --debug --no-pub başarılı. build/app/outputs/flutter-apk/app-debug.apk Android emülatörüne kuruldu. 30.12.2026 tarihinde yeniden giriş sonrası OWNER ile S16–S19 salt okunur doğrulandı.
+- Diğer → Abonelik ekranında FREE planının kullanıcı 1/3, müşteri 1/20, fırsat 1/10 ve ekip 0/2 kullanımı Dashboard ile eşleşti. PRO kataloğunda aynı sırayla 10, 100, 50 ve 10 limitleri görüldü.
+- Dashboard zilinden açılan listede iki yeni atama bildirimi görüldü. Profil avatarından açılan sayfada şirket, OWNER rolü ve izinler görüntülendi. Aşağı çekerek profil yenilendi.
+- Diğer → Denetim kayıtlarında LOGOUT, CREATE ve UPDATE işlemleri en yeniden eskiye, aktör ve kayıt kimliğiyle görüntülendi.
+- Canlı yazma yapılmadı. Plan, bildirim, profil, çoklu cihaz çıkışı ve şirket izolasyonu kabul adımları ilgili modül belgelerinde yer alır.

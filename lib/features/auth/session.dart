@@ -154,15 +154,20 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> revalidate({String? message}) async {
     if (_refreshing || state.phase != Phase.active) return;
+    final prior = state.user;
     final value = _token;
     _refreshing = true;
     try {
       final profile = await _repo.me();
-      if (_token == value && state.phase == Phase.active) {
+      if (_token == value &&
+          state.phase == Phase.active &&
+          state.user == prior) {
         state = SessionState(Phase.active, user: profile, message: message);
       }
     } on ApiError {
-      if (_token == value && state.phase == Phase.active) {
+      if (_token == value &&
+          state.phase == Phase.active &&
+          state.user == prior) {
         state = SessionState(
           Phase.active,
           user: state.user,
@@ -172,6 +177,31 @@ class SessionController extends Notifier<SessionState> {
     } finally {
       _refreshing = false;
     }
+  }
+
+  Future<void> rename(UserProfile expected, String value) async {
+    final name = value.trim();
+    if (state.phase != Phase.active ||
+        state.user != expected ||
+        !expected.permissions.containsAll(['profile.read', 'profile.update'])) {
+      throw const ApiError(ApiFailure.forbidden);
+    }
+    if (name.length < 3 || name.length > 150) {
+      throw const ApiError(ApiFailure.validation);
+    }
+    final token = _token;
+    final updated = await _repo.updateName(name);
+    if (!ref.mounted ||
+        state.phase != Phase.active ||
+        token != _token ||
+        state.user?.id != expected.id ||
+        state.user?.companyId != expected.companyId) {
+      return;
+    }
+    if (updated.id != expected.id || updated.companyId != expected.companyId) {
+      throw const ApiError(ApiFailure.invalidResponse);
+    }
+    state = SessionState(Phase.active, user: updated);
   }
 
   Future<void> logout() async {

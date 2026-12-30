@@ -23,6 +23,10 @@ import '../features/identity/policy.dart';
 import '../features/identity/form.dart';
 import 'components.dart';
 import 'preview.dart';
+import '../features/account/feeds.dart';
+import '../features/account/profile.dart';
+import '../features/account/subscription.dart';
+import '../features/account/providers.dart';
 import 'theme.dart';
 
 class SaaSFlowApp extends StatelessWidget {
@@ -42,6 +46,14 @@ const menu = {
 };
 
 bool allowed(UserProfile user, String target) {
+  if (const {
+    'subscription',
+    'notifications',
+    'audit',
+    'profile',
+  }.contains(target)) {
+    return canRead(user, target);
+  }
   if (target == 'more') return true;
   final permissions = user.permissions;
   if (target == 'teams') return teamAccess(user);
@@ -94,8 +106,6 @@ bool allowed(UserProfile user, String target) {
   if (!permissions.contains('$target.read')) return false;
   return switch (target) {
     'roles' => permissions.contains('permissions.read'),
-    'subscription' => permissions.contains('plans.read'),
-    'audit' => user.role == 'OWNER' || user.role == 'ADMIN',
     _ => true,
   };
 }
@@ -233,6 +243,12 @@ class ProtectedShell extends ConsumerWidget {
     final denied = target == 'denied' || !allowed(user, target);
     if (!denied) {
       final key = ValueKey((accountOf(user), target));
+      if (target == 'subscription') return SubscriptionScreen(user, key: key);
+      if (target == 'notifications') return NotificationsScreen(user, key: key);
+      if (target == 'profile') {
+        return ProfileScreen(user, const LogoutButton(), key: key);
+      }
+      if (target == 'audit') return AuditScreen(user, key: key);
       if (target == 'teams') return TeamListScreen(user, key: key);
       if (target == 'teams/new') return TeamForm(user, key: key);
       if (target.startsWith('teams/')) {
@@ -286,20 +302,6 @@ class ProtectedShell extends ConsumerWidget {
               ),
               const SizedBox(height: 24),
               if (session.message case final message?) Text(message),
-              if (!denied && target == 'profile')
-                AppCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(user.fullName),
-                      Text(user.companyName),
-                      Text(user.email),
-                      Text(user.role),
-                    ],
-                  ),
-                )
-              else if (!denied)
-                const Text('Bu bölüm henüz önizleme aşamasında.'),
               TextButton(
                 onPressed: () => context.go('/'),
                 child: const Text('Ana ekrana dön'),

@@ -76,7 +76,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                           ),
                           if (notifications)
                             IconButton(
-                              tooltip: 'Bildirimler · Önizleme',
+                              tooltip: 'Bildirimler',
                               icon: const Icon(
                                 Icons.notifications_none_rounded,
                               ),

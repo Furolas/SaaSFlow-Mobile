@@ -275,7 +275,7 @@ void main() {
     for (final stage in LeadStage.values) {
       expect(find.text(stage.label), findsOneWidget);
     }
-    expect(find.byTooltip('Bildirimler · Önizleme'), findsOneWidget);
+    expect(find.byTooltip('Bildirimler'), findsOneWidget);
     await tester.drag(find.byType(SingleChildScrollView), const Offset(0, 400));
     await tester.pumpAndSettle();
     expect(stub.calls, 2);
@@ -296,7 +296,7 @@ void main() {
     await open(tester, setup(stub, permissions: ['dashboard.read']));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Profil'), findsNothing);
-    expect(find.byTooltip('Bildirimler · Önizleme'), findsNothing);
+    expect(find.byTooltip('Bildirimler'), findsNothing);
     expect(find.text('Profilim'), findsNothing);
     await tester.ensureVisible(find.text('2 / 4'));
     await tester.pumpAndSettle();

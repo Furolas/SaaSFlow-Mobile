@@ -36,6 +36,20 @@ class AuthRepository {
     }
   }
 
+  Future<UserProfile> updateName(String name) async {
+    try {
+      return UserProfile.fromJson(
+        await client.request(
+          ApiMethod.patch,
+          'auth/me',
+          body: {'fullName': name},
+        ),
+      );
+    } on FormatException {
+      throw const ApiError(ApiFailure.invalidResponse);
+    }
+  }
+
   Future<void> logout() async {
     await client.request(ApiMethod.post, 'auth/logout');
   }
