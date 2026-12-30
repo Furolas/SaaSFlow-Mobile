@@ -51,3 +51,12 @@ S01 ve S02, POST /auth/login ve POST /auth/register yanıtındaki profili kullan
 - flutter pub get başarılı. dart format lib test son çalıştırmada 20 dosya taradı, değişiklik yok. flutter analyze bulgu vermedi. flutter test toplam 31/31 geçti. Önceki 16 senaryo korundu, iki önizleme testi doğrudan DesignPreview ile çalıştırıldı. test/auth_test.dart 15 yeni senaryoda yerel Dio adaptörü ve taklit güvenli depo kullandı.
 - flutter build apk --debug --no-pub ile build/app/outputs/flutter-apk/app-debug.apk üretildi. Android derlemesi Platform 35 ve CMake 3.22.1 kurdu. Pixel 3a API 34 x86_64 emülatöründe 1080×2220 çözünürlükte giriş, kayıt, parola tekrarı odağı ve klavye açıkken kaydırarak kayıt düğmesine erişim gözlendi.
 - Canlı GET /health ve kimlik bilgisiz GET /auth/me ilk 95 saniyede zaman aşımına uğradı. Tekrarda sırasıyla 200 UP ve 401 döndü. Üretimde hesap oluşturulmadı. Gerçek hesapla giriş, kayıt, güvenli depodan tekrar açılış ve iki cihazda iptal ayrılmış ortamda doğrulanmayı bekliyor.
+
+## M06 · Dashboard · 30 Aralık 2026
+
+[Görev](prompts/06-dashboard.md) ve [S03 modül notu](modules/dashboard.md). Java CrmDtos.Dashboard ve ObservabilityService kaynaklarıyla altı durum ve dört kota doğrulandı. lib/features/dashboard altında dashboard.dart, repository.dart, providers.dart, cards.dart ve screen.dart eklendi. lib/app/app.dart korumalı Dashboard rotasını gerçek ekrana bağlar. Mevcut bağımlılıklar kullanıldı.
+
+- M05 oturumuyla GET /dashboard üzerinden şirket özeti okundu. Android API 34 emülatöründe 1080×2220 çözünürlükte güncelleme sonrası oturum geri yüklendi. Karşılama, dört sayaç, altı durumlu halka, dört kullanım çubuğu, hızlı işlemler ve yüzen gezinme görüldü. Çekerek yenileme göstergesi açıldı ve veriler yeniden görüntülendi. Bildirimler mevcut önizleme rotasını kullanır.
+- İlk testte çıkış sonrası önceki AsyncValue verisinin tutulduğu görüldü. Şirket ve kullanıcı anahtarlı otomatik kapanan sağlayıcıya geçildi. Çıkış, hesap değişimi ve izin kaybı testleri geçti.
+- dart format lib test son kontrolde 26 dosyada 0 değişiklik bildirdi. flutter analyze bulgu vermedi. flutter test -r expanded ile 31 mevcut ve test/dashboard_test.dart içindeki 10 yeni test geçti (41/41). flutter build apk --debug --no-pub başarılı. Son APK build/app/outputs/flutter-apk/app-debug.apk emülatöre kuruldu.
+- Canlı kontrol bir hesapla sınırlıydı. Şirket değişimi, boş CRM, hata, izinsiz erişim ve 320×640 ekranda iki kat yazı ölçeği test çiftleriyle denendi. Üretime deneme verisi eklenmedi.

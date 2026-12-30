@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/auth_screen.dart';
 import '../features/auth/models.dart';
 import '../features/auth/session.dart';
+import '../features/dashboard/screen.dart';
 import 'components.dart';
 import 'preview.dart';
 import 'theme.dart';
@@ -145,7 +146,10 @@ class ProtectedShell extends ConsumerWidget {
     if (denied || section == null) {
       return Scaffold(
         appBar: AppBar(
-          leading: BackButton(onPressed: () => context.go('/more')),
+          leading: BackButton(
+            onPressed: () =>
+                context.canPop() ? context.pop() : context.go('/more'),
+          ),
         ),
         body: SafeArea(
           child: ListView(
@@ -194,31 +198,33 @@ class ProtectedShell extends ConsumerWidget {
             ),
           ),
         Expanded(
-          child: DesignPreview(
-            key: ValueKey(user.id),
-            destination: section,
-            destinations: destinations(user),
-            onNavigate: (item) => context.go('/${item.name}'),
-            menu: Column(
-              children: [
-                AppCard(
-                  child: Column(
+          child: section == AppDestination.dashboard
+              ? DashboardScreen(user: user, destinations: destinations(user))
+              : DesignPreview(
+                  key: ValueKey(user.id),
+                  destination: section,
+                  destinations: destinations(user),
+                  onNavigate: (item) => context.go('/${item.name}'),
+                  menu: Column(
                     children: [
-                      for (final entry in menu.entries)
-                        if (allowed(user, entry.key))
-                          ListTile(
-                            title: Text(entry.value),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => context.push('/${entry.key}'),
-                          ),
-                      const LogoutButton(),
+                      AppCard(
+                        child: Column(
+                          children: [
+                            for (final entry in menu.entries)
+                              if (allowed(user, entry.key))
+                                ListTile(
+                                  title: Text(entry.value),
+                                  trailing: const Icon(Icons.chevron_right),
+                                  onTap: () => context.push('/${entry.key}'),
+                                ),
+                            const LogoutButton(),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
-              ],
-            ),
-          ),
         ),
       ],
     );
