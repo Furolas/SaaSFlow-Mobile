@@ -152,8 +152,22 @@ class Fixture {
         ]);
       case 'GET users':
         return list([
-          {'id': other, 'fullName': 'Aktif üye', 'active': true},
-          {'id': me, 'fullName': 'Pasif üye', 'active': false},
+          {
+            'id': other,
+            'fullName': 'Aktif üye',
+            'role': 'EMPLOYEE',
+            'email': 'active@example.invalid',
+            'createdAt': date,
+            'active': true,
+          },
+          {
+            'id': me,
+            'fullName': 'Pasif üye',
+            'role': 'VIEWER',
+            'email': 'inactive@example.invalid',
+            'createdAt': date,
+            'active': false,
+          },
         ]);
       default:
         throw StateError('Unexpected request');

@@ -5,6 +5,7 @@ import '../auth/models.dart';
 import '../auth/session.dart';
 import '../customers/providers.dart';
 import '../dashboard/providers.dart';
+import '../identity/providers.dart' show usersProvider;
 import 'models.dart';
 import 'repository.dart';
 
@@ -52,14 +53,7 @@ final activitiesProvider = FutureProvider.autoDispose
           .activities(key.lead.id, page: key.page);
     }, retry: (_, _) => null);
 
-final assigneesProvider = FutureProvider.autoDispose
-    .family<PaginatedResponse<Assignee>, ({Account account, int page})>((
-      ref,
-      key,
-    ) {
-      _require(ref, key.account, 'users.read');
-      return ref.watch(leadRepositoryProvider).users(key.page);
-    }, retry: (_, _) => null);
+final assigneesProvider = usersProvider;
 
 final leadActionsProvider = Provider((ref) => LeadActions(ref));
 

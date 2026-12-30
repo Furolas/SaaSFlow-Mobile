@@ -135,20 +135,6 @@ class LeadActivity {
   };
 }
 
-class Assignee {
-  const Assignee(this.id, this.name, this.active);
-  final String id, name;
-  final bool active;
-  factory Assignee.fromJson(Object? raw) {
-    final json = requiredValue<JsonObject>(raw);
-    return Assignee(
-      requiredValue<String>(json['id']),
-      requiredValue<String>(json['fullName']),
-      requiredValue<bool>(json['active']),
-    );
-  }
-}
-
 String? activityError(String text) {
   if (text.trim().isEmpty) return 'Aktivite boş olamaz.';
   if (text.length > 1000) return 'En fazla 1000 karakter girin.';

@@ -14,6 +14,10 @@ import '../features/dashboard/screen.dart';
 import '../features/leads/list.dart';
 import '../features/leads/detail.dart';
 import '../features/leads/form.dart';
+import '../features/identity/users.dart';
+import '../features/identity/roles.dart';
+import '../features/identity/policy.dart';
+import '../features/identity/form.dart';
 import 'components.dart';
 import 'preview.dart';
 import 'theme.dart';
@@ -37,6 +41,16 @@ const menu = {
 bool allowed(UserProfile user, String target) {
   if (target == 'more') return true;
   final permissions = user.permissions;
+  if (target == 'users/new') return RolePolicy.canCreate(user);
+  if (target.startsWith('users/')) {
+    final parts = target.split('/');
+    return parts.length == 3 &&
+        parts.last == 'edit' &&
+        parts[1] != user.id &&
+        RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(parts[1]) &&
+        permissions.containsAll(['users.read', 'users.update']) &&
+        RolePolicy.assignable(user.role).isNotEmpty;
+  }
   if (target == 'leads/new') {
     return permissions.containsAll(['leads.create', 'customers.read']);
   }
@@ -110,6 +124,8 @@ final routerProvider = Provider((ref) {
         ),
       for (final path in [
         '/leads/new',
+        '/users/new',
+        '/users/:id/edit',
         '/leads/:id/edit',
         '/leads/:id',
         '/customers/new',
@@ -129,6 +145,14 @@ final routerProvider = Provider((ref) {
     ],
   );
   ref.listen(sessionProvider, (_, _) => router.refresh());
+  final lifecycle = AppLifecycleListener(
+    onResume: () {
+      if (ref.read(sessionProvider).phase == Phase.active) {
+        ref.read(sessionProvider.notifier).revalidate();
+      }
+    },
+  );
+  ref.onDispose(lifecycle.dispose);
   ref.onDispose(router.dispose);
   return router;
 });
@@ -190,6 +214,18 @@ class ProtectedShell extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final denied = target == 'denied' || !allowed(user, target);
+    if (!denied) {
+      final key = ValueKey((accountOf(user), target));
+      if (target == 'users') return UserListScreen(user, key: key);
+      if (target == 'roles') return RoleScreen(user, key: key);
+      if (target.startsWith('users/')) {
+        return UserFormScreen(
+          user,
+          id: target == 'users/new' ? null : target.split('/')[1],
+          key: key,
+        );
+      }
+    }
     if (!denied && target.startsWith('leads/')) {
       final key = ValueKey((accountOf(user), target));
       final parts = target.split('/');

@@ -149,23 +149,24 @@ class SessionController extends Notifier<SessionState> {
       await _clear(failure.description);
       return;
     }
+    await revalidate(message: failure.description);
+  }
+
+  Future<void> revalidate({String? message}) async {
     if (_refreshing || state.phase != Phase.active) return;
+    final value = _token;
     _refreshing = true;
     try {
       final profile = await _repo.me();
       if (_token == value && state.phase == Phase.active) {
-        state = SessionState(
-          Phase.active,
-          user: profile,
-          message: failure.description,
-        );
+        state = SessionState(Phase.active, user: profile, message: message);
       }
     } on ApiError {
       if (_token == value && state.phase == Phase.active) {
         state = SessionState(
           Phase.active,
           user: state.user,
-          message: '${failure.description} İzinler yenilenemedi.',
+          message: [?message, 'İzinler yenilenemedi.'].join(' '),
         );
       }
     } finally {

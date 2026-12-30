@@ -86,7 +86,4 @@ class LeadRepository {
       body: {'text': text.trim()},
     );
   }
-
-  Future<PaginatedResponse<Assignee>> users(int page) =>
-      _page('users', Assignee.fromJson, page, 20);
 }

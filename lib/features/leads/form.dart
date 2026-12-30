@@ -72,7 +72,7 @@ class _PickerState extends ConsumerState<_Picker> {
                     ),
                     data: (data) => choices(data, [
                       for (final item in data.items)
-                        if (item.active) (id: item.id, label: item.name),
+                        if (item.active) (id: item.id, label: item.fullName),
                     ]),
                   )
             : ref
