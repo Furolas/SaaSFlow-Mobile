@@ -110,6 +110,28 @@ class AccountFixture extends Fixture {
 }
 
 void main() {
+  testWidgets('Gerçek Diğer menüsünde örnek durumlar ve sağlık çağrısı yok', (
+    t,
+  ) async {
+    final f = AccountFixture();
+    await f.open(t, path: '/more');
+    await t.drag(find.byType(ListView), const Offset(0, -900));
+    await t.pumpAndSettle();
+    expect(find.text('Çıkış yap'), findsOneWidget);
+    expect(find.byType(ChoiceChip), findsNothing);
+    expect(find.byType(EmptyState), findsNothing);
+    expect(f.adapter.calls, isEmpty);
+  });
+  testWidgets('Aynı karede çift dokunma yalnız bir PATCH gönderir', (t) async {
+    final f = AccountFixture();
+    await f.open(t, path: '/notifications');
+    final button = find.text('Okundu işaretle');
+    await t.tap(button);
+    await t.tap(button);
+    await t.pumpAndSettle();
+    expect(f.writes.length, 1);
+    expect(find.text('Okundu'), findsOneWidget);
+  });
   test('nullable values, DTO validation and plan choice', () {
     expect(Notification.fromJson(note).readAt, isNull);
     expect(AuditLog.fromJson(log).entityId, isNull);

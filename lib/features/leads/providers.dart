@@ -31,7 +31,7 @@ UserProfile _require(Ref ref, Account account, String permission) {
 
 final leadsProvider = FutureProvider.autoDispose
     .family<PaginatedResponse<Lead>, LeadQuery>((ref, key) {
-      _require(ref, key.account, 'leads.read');
+      watchAccountAccess(ref, key.account, 'leads.read');
       return ref
           .watch(leadRepositoryProvider)
           .list(status: key.status, page: key.page);
@@ -41,13 +41,13 @@ final leadProvider = FutureProvider.autoDispose.family<Lead, LeadKey>((
   ref,
   key,
 ) {
-  _require(ref, key.account, 'leads.read');
+  watchAccountAccess(ref, key.account, 'leads.read');
   return ref.watch(leadRepositoryProvider).get(key.id);
 }, retry: (_, _) => null);
 
 final activitiesProvider = FutureProvider.autoDispose
     .family<PaginatedResponse<LeadActivity>, ActivityQuery>((ref, key) {
-      _require(ref, key.lead.account, 'activities.read');
+      watchAccountAccess(ref, key.lead.account, 'activities.read');
       return ref
           .watch(leadRepositoryProvider)
           .activities(key.lead.id, page: key.page);

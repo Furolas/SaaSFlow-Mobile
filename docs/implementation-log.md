@@ -138,3 +138,12 @@ GoRouter eşleşmesi ve açık/kapalı oturum yönlendirmesi test/account_test.d
 - Dashboard zilinden açılan listede iki yeni atama bildirimi görüldü. Profil avatarından açılan sayfada şirket, OWNER rolü ve izinler görüntülendi. Aşağı çekerek profil yenilendi.
 - Diğer → Denetim kayıtlarında LOGOUT, CREATE ve UPDATE işlemleri en yeniden eskiye, aktör ve kayıt kimliğiyle görüntülendi.
 - Canlı yazma yapılmadı. Plan, bildirim, profil, çoklu cihaz çıkışı ve şirket izolasyonu kabul adımları ilgili modül belgelerinde yer alır.
+
+## M12 · Son test ve kabul doğrulaması
+
+[Görev](prompts/12-final-testing.md) · [Nihai rapor](testing/final-test-report.md) · [Kabul](testing/acceptance-test-plan.md) · [Roller](testing/role-permission-matrix.md) · [LCOV özeti](testing/coverage-summary.csv)
+
+- M01–M11 PDD, FR-01–16, 19 rota, 15 tablo, Java servis kontrolleri ve Android yapılandırması incelendi. flutter pub get başarılı. İlk koşuda 124/124 test ve 3.279/3.504 satır.
+- Gerçek Diğer menüsü galeriden ayrıldı. Tokensız korumalı çağrı durduruldu. Müşteri ve fırsat okuma sağlayıcıları hesap ve yetki değişimlerine bağlandı. Rol izni değişikliklerine hedef ve etki onayı eklendi. Ara çalıştırmadaki sözdizimi, kapanış sırasında taslak erişimi ve analiz uyarısı düzeltildikten sonra kontroller tekrarlandı.
+- Son dart format lib test 66 dosya, 0 değişiklik. flutter analyze temiz. flutter test --coverage -r expanded 128/128, 3.308/3.532 satır (%93,66). flutter build apk --debug başarılı. API 34 emülatöründe giriş, kayıt, açık klavyede kaydırma ve girişe dönüş gözlendi.
+- M12 cihazında oturum kapalıydı. Canlı yazma, dört rolle kabul ve web senkronizasyon turu çalıştırılmadı. Release yapılandırması debug anahtarını kullanıyor. İmza ve dağıtım ayrı aşamadır.

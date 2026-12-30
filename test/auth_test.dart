@@ -151,6 +151,34 @@ void main() {
     expect(validatePassword('ş' * 36), isNull);
     expect(validatePassword('${'ş' * 36}a'), isNotNull);
   });
+  test(
+    'Çıkıştan sonra korumalı yazma ağa gitmez, eski 401 yeni oturumu kapatmaz',
+    () async {
+      final old = jwt(600);
+      await store.write(old);
+      final h = Harness();
+      await h.start();
+      await h.controller.logout();
+      final count = h.adapter.calls.length;
+      await expectLater(
+        h.container
+            .read(apiClientProvider)
+            .request(ApiMethod.delete, 'customers/c1'),
+        throwsA(
+          isA<ApiError>().having(
+            (e) => e.kind,
+            'kind',
+            ApiFailure.unauthorized,
+          ),
+        ),
+      );
+      expect(h.adapter.calls.length, count);
+      await h.controller.submit(login);
+      await h.controller.handleError(old, ApiFailure.unauthorized);
+      expect(h.state.phase, Phase.active);
+      expect(await store.read(), session['accessToken']);
+    },
+  );
   test('Giriş, güvenli depo ve çıkış', () async {
     final h = Harness();
     await h.start();
@@ -307,7 +335,7 @@ void main() {
     expect(find.text('Bu e-posta adresi zaten kayıtlı.'), findsOneWidget);
     expect(find.text('Firma'), findsOneWidget);
   });
-  testWidgets('Girişten sonra izinli önizleme, More ve onaylı çıkış', (
+  testWidgets('Girişten sonra izinli liste, More ve onaylı çıkış', (
     tester,
   ) async {
     final h = Harness();

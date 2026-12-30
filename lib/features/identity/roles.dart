@@ -81,7 +81,20 @@ class _RoleScreenState extends ConsumerState<RoleScreen> {
   }
 
   Future<void> save(Role role) async {
-    if (busy || draft == null) return;
+    final selection = draft;
+    if (busy || selection == null) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (_) => ConfirmationDialog(
+        title: 'İzinler güncellensin mi?',
+        message:
+            '${role.code} rolündeki tüm kullanıcıların erişimi değişecek. Eklenen izin sayısı ${selection.difference(role.permissionCodes).length}, kaldırılan izin sayısı ${role.permissionCodes.difference(selection).length}.',
+        action: 'Onayla',
+      ),
+    );
+    if (!mounted || confirmed != true || busy || !setEquals(selection, draft)) {
+      return;
+    }
     setState(() {
       busy = true;
       message = null;
@@ -89,7 +102,7 @@ class _RoleScreenState extends ConsumerState<RoleScreen> {
     try {
       await ref
           .read(identityActionsProvider)
-          .saveRole(accountOf(widget.actor), role.id, draft!);
+          .saveRole(accountOf(widget.actor), role.id, selection);
       if (!mounted) return;
       draft = null;
       message = 'İzinler kaydedildi.';

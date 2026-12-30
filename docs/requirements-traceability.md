@@ -20,3 +20,28 @@ FR kimlikleri [ortak gereksinimler](https://github.com/Furolas/SaaSFlow/blob/92e
 | FR-14 | S19 | audit_logs, users, companies | GET /audit-logs | audit.read ve OWNER/ADMIN | Şirkete ait eklemeli geçmiş | Kayıt oluştur ve sil; geçmişi aç | Yetkili kullanıcı işlemi entityId ile bulur | M11 · [Denetim](modules/audit-logs.md) aktör, sayfalama ve yetkisiz rota testleri geçti. OWNER geçmişi canlı görüntülendi. Canlı şirket karşılaştırması bekliyor. |
 | FR-15 | S03 | users, customers, leads, teams, plans, subscriptions | GET /dashboard | dashboard.read | Şirkete göre sayım ve kota | İki şirkette farklı veriyle oku | Sayaçlar yalnız aktif şirkete aittir | M06 · [Dashboard](modules/dashboard.md) canlı tek hesapla ve test çiftleriyle doğrulandı. İki farklı şirketle canlı karşılaştırma bekliyor. |
 | FR-16 | S01–S19 | 15 tablonun tümü (veri modeli) | S01–S19 satırlarındaki tüm uçlar | Her ekranın işlem izni | 19 ayrı rota; create/edit ortak | Android cihazda 4 rol ile gezin, boş/ağ hatası/büyük metin dene | 19 hedef doğrulanır, izin dışı eylemler açılmaz | M06 · S03 yükleme, hata, boş durum, yetki ve 320×640 ekranda 2× metin testleri geçti. M07 · S04–S06 emülatörde açıldı. Dar ekran, klavye ve form yetkileri test edildi. M08 · S07–S09, izinler ve dar ekran testleri geçti. M09 · S10–S12 rota koruması ve 320×640 ekranda 1,6 kat metin testi geçti. M11 · test/account_test.dart ile 19 rota, 4 düzenleme yolu ve oturum yönlendirmesi doğrulandı. S16–S19 OWNER ile emülatörde canlı açıldı. Dört rolle canlı tur bekliyor. |
+
+## M12 · Test ve kabul bağlantıları
+
+[Sonuçlar](testing/final-test-report.md) · [A, W ve U adımları](testing/acceptance-test-plan.md) · [R turları](testing/role-permission-matrix.md)
+
+Otomatik sütunu 128 testlik başarılı koşuya aittir. Dosyalar test/ altında _test.dart ile biter. Sağ sütun canlı kabul planıdır ve M12 sırasında yürütülmemiştir.
+
+| FR | Otomatik kanıt | Bekleyen kabul |
+|---|---|---|
+| 01 | auth | A01 |
+| 02 | auth, account | A02, A13, A17 |
+| 03 | auth, api_layer, session_isolation, identity, account | R1–R5, U4 |
+| 04 | customers | A06, A08, A15, W1–W2 |
+| 05 | customers | A07, R3 |
+| 06 | leads | A08–A09, A15, W3 |
+| 07 | leads | A09 |
+| 08 | identity | A04, W4 |
+| 09 | identity | A05, R1–R5 |
+| 10 | teams | A10–A11, A15 |
+| 11 | account | A03, A14, W6 |
+| 12 | customers, leads, identity, teams, account | A03, A14, W6 |
+| 13 | account | A12 |
+| 14 | account | A16, R2–R4 |
+| 15 | dashboard, customers, leads | W5–W6, R5 |
+| 16 | account, design_preview ve modül widget testleri | U1–U4, R1–R5 |

@@ -155,6 +155,7 @@ void main() {
     }.entries) {
       final client = ApiClient(
         baseUrl: 'https://example.invalid/api/v1',
+        readToken: () => 'fixture',
         adapter: StubAdapter((_) => ResponseBody.fromString('{}', entry.key)),
       );
       addTearDown(client.close);

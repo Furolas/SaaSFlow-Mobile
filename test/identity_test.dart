@@ -471,6 +471,11 @@ void main() {
     await t.tap(row('customers.read'));
     await t.pumpAndSettle();
     await tap(t, find.text('Kaydet'));
+    expect(find.textContaining('VIEWER rolündeki'), findsOneWidget);
+    await tap(t, find.text('Vazgeç'));
+    expect(f.writes, isEmpty);
+    await tap(t, find.text('Kaydet'));
+    await tap(t, find.text('Onayla'));
     expect(f.writes.single.data, {
       'permissionCodes': RolePolicy.mandatory.toList()..sort(),
     });

@@ -22,7 +22,7 @@ import '../features/identity/roles.dart';
 import '../features/identity/policy.dart';
 import '../features/identity/form.dart';
 import 'components.dart';
-import 'preview.dart';
+
 import '../features/account/feeds.dart';
 import '../features/account/profile.dart';
 import '../features/account/subscription.dart';
@@ -339,29 +339,65 @@ class ProtectedShell extends ConsumerWidget {
                 )
               : section == AppDestination.dashboard
               ? DashboardScreen(user: user, destinations: destinations(user))
-              : DesignPreview(
-                  key: ValueKey(user.id),
-                  destination: section,
-                  destinations: destinations(user),
-                  onNavigate: (item) => context.go('/${item.name}'),
-                  menu: Column(
-                    children: [
-                      AppCard(
-                        child: Column(
+              : Scaffold(
+                  key: ValueKey(accountOf(user)),
+                  bottomNavigationBar: AppBottomNavigation(
+                    selected: AppDestination.more,
+                    destinations: destinations(user),
+                    onChanged: (item) => context.go('/${item.name}'),
+                  ),
+                  body: SafeArea(
+                    bottom: false,
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 680),
+                        child: ListView(
+                          padding: const EdgeInsets.all(AppTheme.gutter),
                           children: [
-                            for (final entry in menu.entries)
-                              if (allowed(user, entry.key))
-                                ListTile(
-                                  title: Text(entry.value),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => context.push('/${entry.key}'),
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.blur_linear,
+                                  color: AppTheme.lime,
                                 ),
-                            const LogoutButton(),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    'SaaSFlow',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleLarge,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 36),
+                            Text(
+                              'Diğer',
+                              style: Theme.of(context).textTheme.headlineLarge,
+                            ),
+                            const SizedBox(height: 24),
+                            AppCard(
+                              child: Column(
+                                children: [
+                                  for (final entry in menu.entries)
+                                    if (allowed(user, entry.key))
+                                      ListTile(
+                                        title: Text(entry.value),
+                                        trailing: const Icon(
+                                          Icons.chevron_right,
+                                        ),
+                                        onTap: () =>
+                                            context.push('/${entry.key}'),
+                                      ),
+                                  const LogoutButton(),
+                                ],
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 24),
-                    ],
+                    ),
                   ),
                 ),
         ),

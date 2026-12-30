@@ -47,6 +47,9 @@ class ApiClient {
       throw ArgumentError('Geçersiz API yolu.');
     }
     final token = authenticated ? await readToken?.call() : null;
+    if (authenticated && (token == null || token.trim().isEmpty)) {
+      throw const ApiError(ApiFailure.unauthorized);
+    }
     try {
       final result = await _dio.request<String>(
         path.replaceFirst(RegExp('^/'), ''),

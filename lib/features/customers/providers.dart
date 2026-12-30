@@ -29,9 +29,24 @@ UserProfile _authorize(Ref ref, Account account, String permission) {
   return user;
 }
 
+// Keep read subscriptions tied to the current principal and grant, even
+// when another route keeps the old screen mounted.
+void watchAccountAccess(Ref ref, Account account, String permission) {
+  final allowed = ref.watch(
+    sessionProvider.select((state) {
+      final user = state.user;
+      return state.phase == Phase.active &&
+          user != null &&
+          accountOf(user) == account &&
+          user.permissions.contains(permission);
+    }),
+  );
+  if (!allowed) throw const ApiError(ApiFailure.forbidden);
+}
+
 final customersProvider = FutureProvider.autoDispose
     .family<PaginatedResponse<Customer>, CustomerQuery>((ref, key) {
-      _authorize(ref, key.account, 'customers.read');
+      watchAccountAccess(ref, key.account, 'customers.read');
       return ref
           .watch(customerRepositoryProvider)
           .list(search: key.search, page: key.page);
@@ -39,13 +54,13 @@ final customersProvider = FutureProvider.autoDispose
 
 final customerProvider = FutureProvider.autoDispose
     .family<Customer, CustomerKey>((ref, key) {
-      _authorize(ref, key.account, 'customers.read');
+      watchAccountAccess(ref, key.account, 'customers.read');
       return ref.watch(customerRepositoryProvider).get(key.id);
     }, retry: (_, _) => null);
 
 final notesProvider = FutureProvider.autoDispose
     .family<PaginatedResponse<CustomerNote>, NotesQuery>((ref, key) {
-      _authorize(ref, key.customer.account, 'notes.read');
+      watchAccountAccess(ref, key.customer.account, 'notes.read');
       return ref
           .watch(customerRepositoryProvider)
           .notes(key.customer.id, page: key.page);
