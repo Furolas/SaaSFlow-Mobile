@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../teams/providers.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -142,6 +145,18 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             spacing: 8,
                             runSpacing: 8,
                             children: [
+                              if (teamAccess(user))
+                                OutlinedButton.icon(
+                                  onPressed: () => context.push('/teams'),
+                                  icon: const Icon(Icons.hub_outlined),
+                                  label: const Text('Ekip listesi'),
+                                ),
+                              if (teamAccess(user, 'teams.create'))
+                                OutlinedButton.icon(
+                                  onPressed: () => context.push('/teams/new'),
+                                  icon: const Icon(Icons.add),
+                                  label: const Text('Yeni ekip'),
+                                ),
                               if (user.permissions.contains('customers.read'))
                                 OutlinedButton.icon(
                                   onPressed: () => context.go('/customers'),

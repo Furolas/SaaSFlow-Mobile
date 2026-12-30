@@ -15,6 +15,9 @@ import '../features/leads/list.dart';
 import '../features/leads/detail.dart';
 import '../features/leads/form.dart';
 import '../features/identity/users.dart';
+import '../features/teams/screens.dart';
+import '../features/teams/detail.dart';
+import '../features/teams/providers.dart';
 import '../features/identity/roles.dart';
 import '../features/identity/policy.dart';
 import '../features/identity/form.dart';
@@ -41,6 +44,17 @@ const menu = {
 bool allowed(UserProfile user, String target) {
   if (target == 'more') return true;
   final permissions = user.permissions;
+  if (target == 'teams') return teamAccess(user);
+  if (target == 'teams/new') return teamAccess(user, 'teams.create');
+  if (target.startsWith('teams/')) {
+    final parts = target.split('/');
+    return parts[1] != 'new' &&
+        RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(parts[1]) &&
+        ((parts.length == 2 && teamAccess(user)) ||
+            (parts.length == 3 &&
+                parts.last == 'edit' &&
+                teamAccess(user, 'teams.update')));
+  }
   if (target == 'users/new') return RolePolicy.canCreate(user);
   if (target.startsWith('users/')) {
     final parts = target.split('/');
@@ -124,6 +138,9 @@ final routerProvider = Provider((ref) {
         ),
       for (final path in [
         '/leads/new',
+        '/teams/new',
+        '/teams/:id/edit',
+        '/teams/:id',
         '/users/new',
         '/users/:id/edit',
         '/leads/:id/edit',
@@ -216,6 +233,14 @@ class ProtectedShell extends ConsumerWidget {
     final denied = target == 'denied' || !allowed(user, target);
     if (!denied) {
       final key = ValueKey((accountOf(user), target));
+      if (target == 'teams') return TeamListScreen(user, key: key);
+      if (target == 'teams/new') return TeamForm(user, key: key);
+      if (target.startsWith('teams/')) {
+        final parts = target.split('/');
+        return parts.length == 3
+            ? TeamForm(user, id: parts[1], key: key)
+            : TeamDetail(user, parts[1], key: key);
+      }
       if (target == 'users') return UserListScreen(user, key: key);
       if (target == 'roles') return RoleScreen(user, key: key);
       if (target.startsWith('users/')) {

@@ -88,3 +88,12 @@ lib/features/customers altında models, repository, providers, widgets, list, de
 - Son dart format lib test çalıştırması 51 dosya, 0 değişiklik. flutter analyze bulgu vermedi. flutter test -r expanded ile 70 önceki ve 16 yeni test geçti (86/86). test/identity_test.dart yerel Dio adaptörü ve Riverpod ikameleri kullanır. flutter build apk --debug --no-pub başarılı. build/app/outputs/flutter-apk/app-debug.apk API 34 emülatörüne kuruldu.
 - Canlı GET /users, /roles ve /permissions ile bir aktif OWNER ve dört rol okundu. Mevcut şirkette OWNER 35, ADMIN 33, EMPLOYEE 17, VIEWER 10 izin taşıyordu. OWNER işlemleri gizliydi. VIEWER görünümünde dört kişisel izin işaretli ve kilitliydi. Yeni kullanıcı formu açıldı. Bu gözlemler ilgili şirketin o anki durumudur.
 - Canlı kullanıcı ve rol yazması yapılmadı. Düzenleme, pasifleştirme, yeniden etkinleştirme, kota, rol atama, izin değişikliği ve ikinci oturumun etkilenmesi için ayrı kabul senaryoları modül belgelerine kaydedildi.
+
+## M10 · Ekip ve üyelik yönetimi
+
+[Görev](prompts/10-teams.md) · [Ekipler ve canlı kabul planı](modules/teams.md)
+
+- S13–S15 için lib/features/teams altında models, repository, providers, screens ve detail eklendi. Diğer menüsü ve Dashboard ekip rotalarına bağlandı. M09 kullanıcı dizini ve rol tavanları yeniden kullanıldı.
+- dart format lib test son geçişte 57 dosya, 0 değişiklik. flutter analyze temiz. flutter test -r expanded ile 86 önceki ve 18 yeni test geçti (104/104). test/teams_test.dart yerel HTTP adaptörüyle sayfalama, DTO, yazma, hata, yetki, dar ekran ve hesap izolasyonunu sınadı.
+- flutter build apk --debug --no-pub başarılı. build/app/outputs/flutter-apk/app-debug.apk Android API 34 emülatörüne kuruldu. Diğer → Takımlar ve Dashboard → Ekip listesi üzerinden canlı GET /teams boş döndü. Dashboard ekip sayısı 0 ve kullanım 0/2 idi. Yeni ekip formu açılıp kaydetmeden kapatıldı.
+- Canlı ekip kimliği olmadığı için detay ve üye dizisi canlı doğrulanamadı. Test kaydı oluşturulmadı. Canlı CRUD ve üyelik kabulü ayrı bekliyor.
