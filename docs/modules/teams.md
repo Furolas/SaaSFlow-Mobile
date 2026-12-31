@@ -29,7 +29,7 @@ Mobil ekip akışları teams.read gerektirir. Diğer işlemler ayrıca tablodaki
 
 ## Ayrı canlı kabul planı
 
-Yalnızca onaylı test şirketi, ekip ve kullanıcılarla uygulanacak. M10 sırasında canlı yazma yapılmadı.
+M10 sırasında canlı yazma yapılmadı. M12.2 sırasında onaylı sentetik şirketle [A10, A11 ve A15](../testing/live-acceptance-report.md) uygulandı.
 
 1. Yetkili hesapla benzersiz bir ekip oluştur. Listeyi, detay tarihini, Dashboard sayacı ve kota artışını doğrula. Adı değiştirip tekrar aç.
 2. Kota müsaitken başka ekibin adını farklı harf büyüklüğüyle dene. 409 ve taslak korumasını kontrol et. Kota sınırındaki test şirketinde yeni adla kota mesajını doğrula.

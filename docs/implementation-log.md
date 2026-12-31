@@ -164,6 +164,22 @@ S11 ad → e-posta odak geçişi düzeltildi. Genişletilmiş altı widget testi
 
 SaaSFlow 1.0.0+1 için özel imza yapılandırması, uyarlanabilir ikon, açılış ekranı ve paketleme betikleri hazırlandı. Üretim adresiyle release derlendi. apksigner v2, sertifika eşleşmesi, üç ABI ve 134 test geçti. Kurulan APK özeti yayın kopyasıyla aynı.
 
-İmzalı release APK 31.12.2026 tarihinde doğrulandı. Pixel 4 (Android API 37, x86_64, emulator-5556) üzerinde ayrı ve geçici oturumda temiz kurulum yapıldı. API 34 üzerindeki mevcut debug uygulaması korunuyor. GitHub yayını yapılmadı. [Kılavuz](deployment/android-release.md) · [Test kanıtları](testing/final-test-report.md)
+İmzalı release APK 31.12.2026 tarihinde doğrulandı. Pixel 4 (Android API 37, x86_64, emulator-5556) üzerinde ayrı ve geçici oturumda temiz kurulum yapıldı. API 34 üzerindeki mevcut debug uygulaması korunuyor. Bu aşamada yayın yapılmadı. M13.2 kaydı aşağıdadır. [Kılavuz](deployment/android-release.md) · [Test kanıtları](testing/final-test-report.md)
 
 M13 emülatör kabulünde kullanıcı girişi, canlı Dashboard, müşteri ve fırsat listeleri, alt menü ve yeniden başlatma sonrası oturum geri yükleme geçti. Testler salt okunur yürütüldü. TalkBack ile giriş ve form odağı sınandı. Sesli duyurular ve fiziksel telefon kurulumu doğrulanmadı.
+
+## M13.2 · GitHub yayını · 31.12.2026
+
+[Onaylı yayın görevi](prompts/13-2-publication.md) · [v1.0.0](https://github.com/Furolas/SaaSFlow-Mobile/releases/tag/v1.0.0) · [APK](https://github.com/Furolas/SaaSFlow-Mobile/releases/download/v1.0.0/SaaSFlow-1.0.0.apk) · [SHA-256](https://github.com/Furolas/SaaSFlow-Mobile/releases/download/v1.0.0/SaaSFlow-1.0.0.apk.sha256)
+
+Yerel ve uzak main 4919f69 revizyonunda eşleşti. Önceden v1.0.0 etiketi veya yayını yoktu. apksigner ve sertifika eşleştirmesi geçti. GitHub CLI bulunmadığı için REST API ile taslak oluşturuldu. İki dosya doğrulandıktan sonra SaaSFlow v1.0.0 yayımlandı. Oturumsuz indirmelerde APK ve checksum dosyaları yerel kopyalarla eşleşti. Fiziksel telefonda açılışı proje sahibi doğruladı.
+
+## M14 · Akademik teslim · 31.12.2026
+
+[Görev](prompts/14-final-delivery.md) · [İster ve kanıt listesi](final-delivery-checklist.md) · [Nihai test raporu](testing/final-test-report.md)
+
+README ve PDD güncellendi. M01/M01.2, M12.2 ve M13.2 için geriye dönük görev özetleri eklendi. Önceki planlar ve gerçekleşen sonuçlar ayrıldı. M12.3 kapsam dosyası yeniden toplandı. Yayın sayfası, APK ve checksum HTTP 200 döndürdü. Uzak etiket 4919f69 ile eşleşti.
+
+İzlenen 220 dosyanın yolları, metinlerdeki gizli bilgi örüntüleri ve 74 ekran görüntüsü incelendi. Keystore, yerel imza dosyası, gerçek parola, JWT, API anahtarı, kişisel kullanıcı kaydı veya derleme önbelleği saptanmadı. Testlerde örnek değerler, görsellerde sentetik hesaplar ve kayıt kimlikleri bulunuyor. Bu inceleme geçmişin tamamını kapsayan adli bir denetim değildir.
+
+flutter analyze bulgusuz, flutter test 134/134. git diff --check boşluk hatası bildirmedi. Windows satır sonu dönüşüm uyarıları görüldü. git status yalnız README ve docs altında belge değişikliği gösterdi. Kod, SDK, etiket ve yayın paketleri değişmedi. Commit ve push yapılmadı.

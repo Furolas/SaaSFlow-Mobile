@@ -1,6 +1,6 @@
 # SaaSFlow Android 1.0.0 · M13
 
-**Yerel paket doğrulandı. GitHub yayını bekliyor.** 31.12.2026 · SaaSFlow 1.0.0+1 · com.saasflow.saasflow_mobile · Android API 24 ve üstü, hedef API 36.
+**GitHub yayını tamamlandı.** 31.12.2026 · SaaSFlow 1.0.0+1 · com.saasflow.saasflow_mobile · Android API 24 ve üstü, hedef API 36.
 
 - Dosya boyutu 55.202.709 bayt (52,65 MiB).
 - SHA-256 `085d69ef84c0e9642bcf55c5f7329ee666d6ae1d2c3b2d605db88cfee2912635`
@@ -53,7 +53,9 @@ Gradle yerel özel anahtarı ve sertifika geçerliliğini denetler. Betik Androi
 4. TalkBack varsa alan adları, parola görünürlüğü, Kaydet, kota duyuruları ve odak sırasını doğrula. Yoksa çalıştırılmadı olarak kaydet.
 5. Fiziksel telefonda yayın APK ve SHA-256 dosyasını güvenilen kaynaktan indir. Bilgisayarda `Get-FileHash .\SaaSFlow-1.0.0.apk -Algorithm SHA256` çıktısını yayımlanan değerle karşılaştır. Eşleşirse APK'yı USB ile aktar, dosya yöneticisinde aç, gerekirse yalnız bu kaynak için yükleme izni ver. Kurulum sonrası geçici izni kaldır. İmza çakışmasında uygulamayı kaldırmadan önce veri kaybı riskini değerlendir.
 
-## GitHub v1.0.0 açıklama taslağı
+## M13.2 · GitHub yayını
+
+[v1.0.0](https://github.com/Furolas/SaaSFlow-Mobile/releases/tag/v1.0.0) · [APK](https://github.com/Furolas/SaaSFlow-Mobile/releases/download/v1.0.0/SaaSFlow-1.0.0.apk) · [SHA-256](https://github.com/Furolas/SaaSFlow-Mobile/releases/download/v1.0.0/SaaSFlow-1.0.0.apk.sha256)
 
 **SaaSFlow 1.0.0 Android** · 19 ekran, 15 ortak uygulama tablosu ve OWNER, ADMIN, EMPLOYEE, VIEWER rolleri. Mobil ve web istemcileri aynı canlı Spring Boot API üzerinden PostgreSQL verilerini kullanır. Müşteri, fırsat, ekip, rol, abonelik, bildirim ve denetim işlemleri izinlere bağlıdır.
 
@@ -63,6 +65,6 @@ SaaSFlow-1.0.0.apk · 55.202.709 bayt · SHA-256 `085d69ef84c0e9642bcf55c5f7329e
 
 Kurulum için sürüm eklerinden APK ve .sha256 dosyalarını indir, özeti karşılaştır, ardından APK'yı Android dosya yöneticisiyle yükle. Debug sürümü ile imza uyumsuzluğu olabilir.
 
-**Yayın sorumlusu için** [SaaSFlow-Mobile](https://github.com/Furolas/SaaSFlow-Mobile) üzerinde kullanıcı onayından sonra test edilen revizyon için v1.0.0 etiketi ve sürüm taslağı hazırla. Cihaz sonuçlarını, gerçek boyutu ve özeti açıklamaya ekle. Yalnız doğrulanmış APK ve checksum dosyasını ekle. GitHub'da henüz işlem yapılmadı.
+31.12.2026 tarihinde kullanıcı onayıyla GitHub REST API üzerinden 4919f69 revizyonu yayımlandı. Önce taslakta iki dosya doğrulandı, ardından herkese açık indirmeler tamamlanıp yerel dosyalarla karşılaştırıldı. Proje sahibi gerçek telefonda uygulamanın açıldığını doğruladı.
 
-M13 emülatör kabulünde kullanıcı girişi, canlı Dashboard, müşteri ve fırsat listeleri, alt menü ve yeniden başlatma sonrası oturum geri yükleme geçti. Testler salt okunur yürütüldü. TalkBack ile giriş ve form odağı sınandı. Sesli duyurular ve fiziksel telefon kurulumu doğrulanmadı.
+M13 emülatör kabulünde kullanıcı girişi, canlı Dashboard, müşteri ve fırsat listeleri, alt menü ve yeniden başlatma sonrası oturum geri yükleme geçti. Testler salt okunur yürütüldü. TalkBack ile giriş ve form odağı sınandı. Tüm sesli duyurular ve telefonda uçtan uca kullanım henüz doğrulanmadı.

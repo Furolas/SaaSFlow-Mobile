@@ -16,4 +16,4 @@ Liste ve özetlerde zemin #101010, kart #242424, ana metin #FFFFFF ve yardımcı
 
 Material 3 sistem yazı ailesi, 36 mantıksal piksel sayfa başlığı ve 22 piksel kart başlığı kullanılır. Metin sistem ölçeğini izler. Temel boşluklar 8, 16 ve 24 piksel, kart köşeleri 24, giriş köşeleri 16 pikseldir. Birincil ve ikincil butonlar ovaldir. Durumlar metin ve çizgisel ikonla sunulur. Boş istatistik alanı “Veri yok” gösterir.
 
-Yüzen alt çubuk güvenli alan içinde dört çizgisel hedef gösterir. Seçim oval vurguyla, erişilebilirlik ağacında ise hedef adı ve seçim durumuyla belirtilir. Klavye açıkken çubuk gizlenir. İçerik kaydırılabilir ve geniş ekranlarda ortalanır. Geçici önizlemedeki sekmeler bileşen örneklerini açar. Üretim rotaları S01–S19 ve güncel profil izinlerine bağlıdır.
+Yüzen alt çubuk güvenli alan içinde dört çizgisel hedef gösterir. Seçim oval vurguyla, erişilebilirlik ağacında ise hedef adı ve seçim durumuyla belirtilir. Klavye açıkken çubuk gizlenir. İçerik kaydırılabilir ve geniş ekranlarda ortalanır. Bileşen galerisi yalnız tasarım testlerinde kullanılır. Üretim rotaları S01–S19 ve güncel profil izinlerine bağlıdır.

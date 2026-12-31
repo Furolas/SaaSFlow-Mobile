@@ -1,8 +1,22 @@
-# M12 · Son doğrulama raporu
+# SaaSFlow Mobile · Nihai test raporu
+
+## M14 · 31.12.2026
+
+**134/134 otomatik test geçti.** M14 çalıştırmasında `flutter analyze` sorun bildirmedi, `flutter test` 134 başarıyla bitti. İki komutun çıkış kodu 0. M12.3 LCOV kaydındaki [53 dosyanın dökümü](coverage-m12-3.csv) yeniden toplandı. 3.338/3.559 satır çalıştı (%93,79). M14 sırasında yeni bir coverage koşusu yapılmadı.
+
+[Canlı kabul](live-acceptance-report.md) 31/32 tam başarılı. U1 ilk turda başarısızdı. M12.3 görsel tekrarı ve M13 TalkBack odağı sonrası kısmi kaldı. Bütün sesli duyurular doğrulanmadı.
+
+**M13.2 yayını** · [v1.0.0](https://github.com/Furolas/SaaSFlow-Mobile/releases/tag/v1.0.0) · [APK](https://github.com/Furolas/SaaSFlow-Mobile/releases/download/v1.0.0/SaaSFlow-1.0.0.apk) · [SHA-256](https://github.com/Furolas/SaaSFlow-Mobile/releases/download/v1.0.0/SaaSFlow-1.0.0.apk.sha256)
+
+Etiket 4919f69 revizyonunu gösteriyor. M13.2’de yayın dosyaları tam indirilip karşılaştırıldı. M14’te yayın sayfası ve iki indirme HTTP 200 döndürdü. APK yanıtı 55.202.709 bayt olarak bildirildi. Dosya başlangıcı, GitHub özeti ve yayımlanan SHA-256 kontrol edildi. Android emülatöründe imzalı paketle temel kabul geçti. Proje sahibinin gerçek Android telefondaki doğrulaması uygulamanın açılmasıyla sınırlıydı.
+
+## M12 · İlk doğrulama koşusu
+
+Aşağıdaki M12 kayıtları o tarihteki debug sürümünü ve dönemin açık işlerini gösterir.
 
 30.12.2026 · Flutter 3.47.7 stable · Dart 3.13.5 · Windows x64 · Android API 34, 1080×2220. İncelenen yerel Spring Boot revizyonu 92ecdf4. Canlı sunucunun dağıtım revizyonu ayrıca doğrulanmadı.
 
-**Karar:** Debug derleme ve otomatik regresyon geçti. Canlı kabul ve release imzası açık. [Manuel adımlar](acceptance-test-plan.md) ve [rol turları](role-permission-matrix.md) planlandı. Önceki emülatör gözlemleri [M01–M11 günlüğünde](../implementation-log.md) ayrı tutulur.
+**M12 kararı** · Debug derleme ve otomatik regresyon geçti. Canlı kabul ve release imzası açık. [Manuel adımlar](acceptance-test-plan.md) ve [rol turları](role-permission-matrix.md) planlandı. Önceki emülatör gözlemleri [M01–M11 günlüğünde](../implementation-log.md) ayrı tutulur.
 
 ## Çalıştırılan komutlar
 
@@ -20,7 +34,7 @@ APK build/app/outputs/flutter-apk/app-debug.apk, 209.554.838 bayt. SHA-256 `81FA
 
 ## Kapsam
 
-coverage/lcov.info dosyasındaki DA kayıtlarında pozitif sayaç sayısı / toplam kayıt = 3.308 / 3.532 = **%93,66**. 224 satır çalışmadı. [53 dosyalık CSV](coverage-summary.csv) son ölçümün dökümüdür. lib/main.dart ve sabit enum/renk tanımları içeren lib/features/leads/status.dart LCOV içinde yer almadı. Galeri ve sağlık bileşeni testleri dahildir. Bu ölçüm dal, Java, cihaz veya canlı kabul kapsamı değildir.
+coverage/lcov.info dosyasındaki DA kayıtlarında pozitif sayaç sayısı / toplam kayıt = 3.308 / 3.532 = **%93,66**. 224 satır çalışmadı. [53 dosyalık CSV](coverage-summary.csv) M12 ölçümünün dökümüdür. lib/main.dart ve sabit enum/renk tanımları içeren lib/features/leads/status.dart LCOV içinde yer almadı. Galeri ve sağlık bileşeni testleri dahildir. Bu ölçüm dal, Java, cihaz veya canlı kabul kapsamı değildir.
 
 | Alan | Çalışan / ölçülen satır |
 |---|---|
@@ -89,13 +103,13 @@ Kod ve ilgili widget testleri incelendi. S01–02 bu derlemede cihazda açıldı
 - lib ve Android uygulama kaynaklarında gömülü parola, özel anahtar, JWT veya istek gövdesi yazdıran günlük çağrısı görülmedi. Parola alanları varsayılan gizli. FlutterSecureStorage ile token saklanır. Yerel exp kontrolü ön kontroldür. İmza ve iptal sunucunun sorumluluğundadır. Çalışan cihazın bütün logları veya geçmiş Git revizyonları taranmadı.
 - Varsayılan https://saasflow-api-jiz4.onrender.com/api/v1 adresi API_BASE_URL ile değişebilir. HTTPS zorunlu, otomatik yönlendirme kapalı, yollar sınırlandırılmış. Dağıtımda hedef alan adı ayrıca doğrulanmalı. Otomatik yazma tekrarı yok.
 - Ana manifest INTERNET ister, allowBackup=false. Birleşik debug manifestinde ayrıca uygulamaya özel alıcı izni var. minSdk 24, targetSdk 36. İncelenen Java servislerinde yeni bir sözleşme engeli saptanmadı. Canlı sunucuda yetki denemesi yapılmadı.
-- **Release engeli:** android/app/build.gradle.kts release için debug imzası seçiyor. Yayın öncesi ayrı anahtar, gizli ayarlar, imza kontrolü, temiz kurulum ve güncelleme testi gerekir. Bu fazda imzalama, yayın, backend/web değişikliği veya canlı yazma yapılmadı.
+- **M12 bulgusu (M13’te giderildi)** · O tarihte Gradle release için debug imzası seçiyordu. Yayın öncesi ayrı anahtar, gizli ayarlar, imza kontrolü, temiz kurulum ve güncelleme testi gerekir. Bu fazda imzalama, yayın, backend/web değişikliği veya canlı yazma yapılmadı.
 
 ## M12.2 · 31.12.2026
 
 [Canlı kabul raporu](live-acceptance-report.md) · 32 senaryoda 31 başarılı, 1 başarısız (U1), 0 çalıştırılmadı. Otomatik testler 128/128 geçti.
 
-M12 sırasında bekleyen canlı kontrollerin güncel sonucu aşağıdadır. S06 ve S11 alan etiketleri kısaldı, S16 kullanıcı etiketi bölündü. TalkBack kurulumu ve yeniden doğrulama bekliyor. İkinci fiziksel cihaz yerine bağımsız istemciler kullanıldı. Kapsam yeniden ölçülmedi.
+İlk canlı turda U1 başarısız oldu. S06 ve S11 alan etiketleri kısaldı, S16 kullanıcı etiketi bölündü. Sonraki M12.3 ve M13 bölümleri düzeltme ve TalkBack tekrarlarını gösterir. İkinci fiziksel cihaz yerine bağımsız istemciler kullanıldı. Kapsam yeniden ölçülmedi.
 
 ## M12.3 — U1
 
@@ -110,7 +124,7 @@ S11 ad → e-posta odak geçişi düzeltildi. Genişletilmiş altı widget testi
 
 ## M13 · 31.12.2026
 
-[İmzalı APK ve yayın kılavuzu](../deployment/android-release.md) · İmzalı release APK 31.12.2026 tarihinde doğrulandı. Pixel 4 (Android API 37, x86_64, emulator-5556) üzerinde ayrı ve geçici oturumda temiz kurulum yapıldı. API 34 üzerindeki mevcut debug uygulaması korunuyor. GitHub yayını yapılmadı.
+[İmzalı APK ve yayın kılavuzu](../deployment/android-release.md) · İmzalı release APK 31.12.2026 tarihinde doğrulandı. Pixel 4 (Android API 37, x86_64, emulator-5556) üzerinde ayrı ve geçici oturumda temiz kurulum yapıldı. API 34 üzerindeki mevcut debug uygulaması korunuyor. GitHub yayını sonraki M13.2 aşamasında yapıldı.
 
 | Kontrol | Sonuç | Kanıt |
 |---|---|---|
@@ -118,7 +132,7 @@ S11 ad → e-posta odak geçişi düzeltildi. Genişletilmiş altı widget testi
 | Üretim bağlantısı | Başarılı | Web paketinde mobil üretim adresi bulundu. Önceki zaman aşımından sonra /api/v1/health UP. PostgreSQL bağımlılıkları ve M12.2 W1–W6 ortak veriyi destekliyor. Canlı veritabanına doğrudan bağlanılmadı. |
 | İmza | Başarılı | Eksik yerel yapılandırmada durdu. Yerel kurulum sonrası Gradle derlemesi ve apksigner verify v2 geçti. Sertifika yerel anahtarla eşleşti. V3 yok. |
 | APK | Başarılı | 55.202.709 bayt. SHA-256 `085d69ef84c0e9642bcf55c5f7329ee666d6ae1d2c3b2d605db88cfee2912635`. Kurulan base.apk ile dağıtım kopyası eşit. ARMv7, ARM64, x86_64 kütüphaneleri pakette. Yalnız x86_64 üzerinde çalıştırıldı. |
-| Güvenlik | Başarılı (incelenen kapsam) | INTERNET mevcut, debuggable, allowBackup ve açık HTTP kapalı. FlutterSecureStorage JWT saklıyor. Gömülü parola, hassas log veya aktif önizleme rotası saptanmadı. APK içinde imza dosyası veya Git tarafından izlenen gizli yapılandırma bulunmadı. |
+| Güvenlik | Başarılı (incelenen kapsam) | INTERNET mevcut, debuggable, allowBackup ve açık HTTP kapalı. FlutterSecureStorage JWT saklıyor. Gömülü parola, hassas log veya aktif önizleme rotası saptanmadı. APK içinde keystore veya key.properties bulunmadı. Git gizli dosya kontrolü geçti. |
 | Soğuk başlangıç | Başarılı | [Giriş ekranı](evidence-m13/rlogin.png) ilk başlatma 6435 ms, ikinci 1997 ms. |
 | TalkBack 17 | Kısmi | Servis bağlıyken klavye odağı [e-posta](evidence-m13/tbtab2.png) → [parola](evidence-m13/tbtab3.png) → [görünürlük](evidence-m13/tbtab4.png) → [giriş](evidence-m13/tbtab5.png). Ses içeriği ve tüm ekranlar doğrulanmadı. Ayarlar geri yüklendi. |
 | Oturumlu cihaz kabulü | Başarılı | Kullanıcı girişinden sonra Dashboard ve sayaçlar, Customers ve Leads sekmelerinde sunucu sonuçları, durum filtresi ve Diğer menüsü doğrulandı. Kişisel veriler saklanmadı. |

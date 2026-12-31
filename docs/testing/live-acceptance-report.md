@@ -2,6 +2,10 @@
 
 Koşu **149f1497** · Başlangıç 30.12.2026, Türkiye saati. [Senaryolar](acceptance-test-plan.md) · [Rol matrisi](role-permission-matrix.md) · [M12 teknik rapor](final-test-report.md)
 
+## M14 değerlendirmesi
+
+İlk koşunun sonuçları aşağıda korunmuştur. **31/32 tam başarılı, U1 kısmi.** Üç görsel bulgu [M12.3 tekrarında](#m123--u1) giderildi. [M13 cihaz turunda](final-test-report.md) TalkBack odağı belirli alanlarda doğrulandı. Tüm sesli duyurular sınanmadı.
+
 ## Kapsam ve sonuç
 
 31.12.2026 itibarıyla 32 senaryonun 31’i başarılı, U1 başarısız. Çalıştırılmayan ana senaryo yok. U1 için TalkBack ve tüm ekran boyutu, yazı ölçeği ve uzun alan kombinasyonları açık kaldı. A17 ikinci bağımsız istemciyle sınandı.

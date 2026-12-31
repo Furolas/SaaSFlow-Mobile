@@ -1,6 +1,6 @@
 # Mobil ekran gereksinimleri
 
-S01–S19 navigasyon hedefleridir. Formların oluşturma ve düzenleme kipleri aynı ekranı kullanır. Her uç aşağıda /api/v1 tabanına göredir. Örneğin customers.read/delete, customers.read ve customers.delete izinlerini belirtir. [Rol tavanları](06-authentication-authorization.md) her satıra uygulanır. [DTO sözlüğü](07-api-integration.md) alanları tamamlar. Senaryolar planlanmıştır.
+S01–S19 navigasyon hedefleridir. Formların oluşturma ve düzenleme kipleri aynı ekranı kullanır. Her uç aşağıda /api/v1 tabanına göredir. Örneğin customers.read/delete, customers.read ve customers.delete izinlerini belirtir. [Rol tavanları](06-authentication-authorization.md) her satıra uygulanır. [DTO sözlüğü](07-api-integration.md) alanları tamamlar. Senaryolar kabul ölçütlerini tanımlar. Uygulanan kontroller ve farklılıklar [FR matrisinde](requirements-traceability.md) kayıtlıdır.
 
 ## S01 · Login
 
