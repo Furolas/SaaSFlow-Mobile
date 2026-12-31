@@ -57,3 +57,11 @@ Yukarıdaki M12 planının A01–A17, R1–R5 ve W1–W6 senaryoları geçti. FR
 31.12.2026 · FR-16 → S06, S11, S16 → test/accessibility_test.dart → [U1 yeniden denemesi](testing/live-acceptance-report.md#m123--u1). Mevcut 128 test ve test/accessibility_test.dart içindeki 6 yeni regresyon testi geçti (134/134). LCOV satır kapsamı 3338/3559 (%93,79). S06, S11 ve S16 görsel kontrolleri 320×640 üzerinde %160 ve %200 ölçekte geçti. TalkBack çalıştırılmadı. U1 kısmen doğrulandı. Sesli gezinme doğrulanana kadar tam erişilebilirlik kabulü açık.
 
 S11 ad → e-posta odak geçişi düzeltildi. Genişletilmiş altı widget testi uzun girişleri, klavye sırasını, Kaydet etiketini ve parola görünürlüğünü de kapsıyor.
+
+## M13 · 31.12.2026
+
+Sürüm ve paket kimliği → aapt. İmzalama → checkReleaseKey, apksigner v2 ve yerel sertifika karşılaştırması. Mimari → üç ABI için libapp.so ve libflutter.so. Cihaz → temiz kurulum, soğuk açılış, SHA-256 eşitliği. FR-16 → TalkBack giriş ve form odağı doğrulandı. Sesli duyurular açık.
+
+İmzalı release APK 31.12.2026 tarihinde doğrulandı. Pixel 4 (Android API 37, x86_64, emulator-5556) üzerinde ayrı ve geçici oturumda temiz kurulum yapıldı. API 34 üzerindeki mevcut debug uygulaması korunuyor. GitHub yayını yapılmadı. [Kılavuz](deployment/android-release.md) · [Test kanıtları](testing/final-test-report.md)
+
+M13 emülatör kabulünde kullanıcı girişi, canlı Dashboard, müşteri ve fırsat listeleri, alt menü ve yeniden başlatma sonrası oturum geri yükleme geçti. Testler salt okunur yürütüldü. TalkBack ile giriş ve form odağı sınandı. Sesli duyurular ve fiziksel telefon kurulumu doğrulanmadı.

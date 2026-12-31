@@ -22,3 +22,11 @@ Gerçekleşen sıra [uygulama günlüğüne](implementation-log.md) göre günce
 1. [Kabul planı](testing/acceptance-test-plan.md) ve [rol matrisi](testing/role-permission-matrix.md) ile onaylı ayrı ortamda A, R, W ve U adımlarını yürüt. Başarısız senaryoları düzeltip yeniden doğrula.
 2. [FR matrisine](requirements-traceability.md) maskelenmiş sonuçları ve derleme kimliğini bağla. Eksik canlı kanıtları tamamlanmış sayma.
 3. Ayrı release aşamasında üretim API adresi, sürüm, özel imza ve temiz kurulum/güncelleme testlerini doğrula. İmzalama ve yayın M12 dışında.
+
+## M13 · 31.12.2026
+
+Derleme ve imza tamamlandı. Temel emülatör kabulü geçti. Yayın için ayrıca onay alınacak. Fiziksel telefon ve tam TalkBack turu açık.
+
+İmzalı release APK 31.12.2026 tarihinde doğrulandı. Pixel 4 (Android API 37, x86_64, emulator-5556) üzerinde ayrı ve geçici oturumda temiz kurulum yapıldı. API 34 üzerindeki mevcut debug uygulaması korunuyor. GitHub yayını yapılmadı. [Kılavuz](deployment/android-release.md) · [Test kanıtları](testing/final-test-report.md)
+
+M13 emülatör kabulünde kullanıcı girişi, canlı Dashboard, müşteri ve fırsat listeleri, alt menü ve yeniden başlatma sonrası oturum geri yükleme geçti. Testler salt okunur yürütüldü. TalkBack ile giriş ve form odağı sınandı. Sesli duyurular ve fiziksel telefon kurulumu doğrulanmadı.

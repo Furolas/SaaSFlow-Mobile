@@ -107,3 +107,20 @@ M12 sırasında bekleyen canlı kontrollerin güncel sonucu aşağıdadır. S06 
 - [U1 kanıtları ve kapsam sınırları](live-acceptance-report.md#m123--u1).
 
 S11 ad → e-posta odak geçişi düzeltildi. Genişletilmiş altı widget testi uzun girişleri, klavye sırasını, Kaydet etiketini ve parola görünürlüğünü de kapsıyor.
+
+## M13 · 31.12.2026
+
+[İmzalı APK ve yayın kılavuzu](../deployment/android-release.md) · İmzalı release APK 31.12.2026 tarihinde doğrulandı. Pixel 4 (Android API 37, x86_64, emulator-5556) üzerinde ayrı ve geçici oturumda temiz kurulum yapıldı. API 34 üzerindeki mevcut debug uygulaması korunuyor. GitHub yayını yapılmadı.
+
+| Kontrol | Sonuç | Kanıt |
+|---|---|---|
+| Otomatik regresyon | Başarılı | flutter pub get, dart format lib test, flutter analyze ve flutter test. Son koşu 00:17 +134 All tests passed. Kapsam M12.3 ölçümüdür. |
+| Üretim bağlantısı | Başarılı | Web paketinde mobil üretim adresi bulundu. Önceki zaman aşımından sonra /api/v1/health UP. PostgreSQL bağımlılıkları ve M12.2 W1–W6 ortak veriyi destekliyor. Canlı veritabanına doğrudan bağlanılmadı. |
+| İmza | Başarılı | Eksik yerel yapılandırmada durdu. Yerel kurulum sonrası Gradle derlemesi ve apksigner verify v2 geçti. Sertifika yerel anahtarla eşleşti. V3 yok. |
+| APK | Başarılı | 55.202.709 bayt. SHA-256 `085d69ef84c0e9642bcf55c5f7329ee666d6ae1d2c3b2d605db88cfee2912635`. Kurulan base.apk ile dağıtım kopyası eşit. ARMv7, ARM64, x86_64 kütüphaneleri pakette. Yalnız x86_64 üzerinde çalıştırıldı. |
+| Güvenlik | Başarılı (incelenen kapsam) | INTERNET mevcut, debuggable, allowBackup ve açık HTTP kapalı. FlutterSecureStorage JWT saklıyor. Gömülü parola, hassas log veya aktif önizleme rotası saptanmadı. APK içinde imza dosyası veya Git tarafından izlenen gizli yapılandırma bulunmadı. |
+| Soğuk başlangıç | Başarılı | [Giriş ekranı](evidence-m13/rlogin.png) ilk başlatma 6435 ms, ikinci 1997 ms. |
+| TalkBack 17 | Kısmi | Servis bağlıyken klavye odağı [e-posta](evidence-m13/tbtab2.png) → [parola](evidence-m13/tbtab3.png) → [görünürlük](evidence-m13/tbtab4.png) → [giriş](evidence-m13/tbtab5.png). Ses içeriği ve tüm ekranlar doğrulanmadı. Ayarlar geri yüklendi. |
+| Oturumlu cihaz kabulü | Başarılı | Kullanıcı girişinden sonra Dashboard ve sayaçlar, Customers ve Leads sekmelerinde sunucu sonuçları, durum filtresi ve Diğer menüsü doğrulandı. Kişisel veriler saklanmadı. |
+| Oturum geri yükleme | Başarılı | Süreç zorla durdurulup yeniden açıldığında tekrar giriş gerekmeksizin Dashboard ve sayaçlar yüklendi. Diğer oturumları etkileyebileceğinden çıkış ve süre aşımı bu sürümde yeniden denenmedi. |
+| Erişilebilirlik | Kısmi | TalkBack ile [S06 e-posta](evidence-m13/s06tb2.png) ve [S11 parola tekrar](evidence-m13/s11tb2.png) alanlarına odaklanıldı. S16 kullanıcı etiketi ve kullanım değeri erişilebilirlik ağacında görüldü. Formlar gönderilmedi. |

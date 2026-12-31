@@ -1,0 +1,7 @@
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/launch_ink</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/flow_mark</item>
+        <item name="android:statusBarColor">@color/launch_ink</item>
+    </style>
+</resources>

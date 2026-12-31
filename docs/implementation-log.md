@@ -159,3 +159,11 @@ Android API 34, Chrome ve canlı REST API ile 149f1497 koşusu tamamlandı. Alph
 31.12.2026 · Ortak LabeledField etiketi, kullanıcı formunda parola tekrar odağı ve ayırt edilebilir görünürlük açıklamaları eklendi. Abonelikte kullanım ile plan limitleri dar alanda alt satıra geçiyor. Mevcut 128 test ve test/accessibility_test.dart içindeki 6 yeni regresyon testi geçti (134/134). LCOV satır kapsamı 3338/3559 (%93,79). S06, S11 ve S16 görsel kontrolleri 320×640 üzerinde %160 ve %200 ölçekte geçti. TalkBack çalıştırılmadı. U1 kısmen doğrulandı. Analiz ve debug derlemesi başarılı. Canlı veri değişmedi. [Kanıtlar](testing/live-acceptance-report.md#m123--u1).
 
 S11 ad → e-posta odak geçişi düzeltildi. Genişletilmiş altı widget testi uzun girişleri, klavye sırasını, Kaydet etiketini ve parola görünürlüğünü de kapsıyor.
+
+## M13 · 31.12.2026
+
+SaaSFlow 1.0.0+1 için özel imza yapılandırması, uyarlanabilir ikon, açılış ekranı ve paketleme betikleri hazırlandı. Üretim adresiyle release derlendi. apksigner v2, sertifika eşleşmesi, üç ABI ve 134 test geçti. Kurulan APK özeti yayın kopyasıyla aynı.
+
+İmzalı release APK 31.12.2026 tarihinde doğrulandı. Pixel 4 (Android API 37, x86_64, emulator-5556) üzerinde ayrı ve geçici oturumda temiz kurulum yapıldı. API 34 üzerindeki mevcut debug uygulaması korunuyor. GitHub yayını yapılmadı. [Kılavuz](deployment/android-release.md) · [Test kanıtları](testing/final-test-report.md)
+
+M13 emülatör kabulünde kullanıcı girişi, canlı Dashboard, müşteri ve fırsat listeleri, alt menü ve yeniden başlatma sonrası oturum geri yükleme geçti. Testler salt okunur yürütüldü. TalkBack ile giriş ve form odağı sınandı. Sesli duyurular ve fiziksel telefon kurulumu doğrulanmadı.
