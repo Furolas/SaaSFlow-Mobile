@@ -90,3 +90,20 @@ Kod ve ilgili widget testleri incelendi. S01–02 bu derlemede cihazda açıldı
 - Varsayılan https://saasflow-api-jiz4.onrender.com/api/v1 adresi API_BASE_URL ile değişebilir. HTTPS zorunlu, otomatik yönlendirme kapalı, yollar sınırlandırılmış. Dağıtımda hedef alan adı ayrıca doğrulanmalı. Otomatik yazma tekrarı yok.
 - Ana manifest INTERNET ister, allowBackup=false. Birleşik debug manifestinde ayrıca uygulamaya özel alıcı izni var. minSdk 24, targetSdk 36. İncelenen Java servislerinde yeni bir sözleşme engeli saptanmadı. Canlı sunucuda yetki denemesi yapılmadı.
 - **Release engeli:** android/app/build.gradle.kts release için debug imzası seçiyor. Yayın öncesi ayrı anahtar, gizli ayarlar, imza kontrolü, temiz kurulum ve güncelleme testi gerekir. Bu fazda imzalama, yayın, backend/web değişikliği veya canlı yazma yapılmadı.
+
+## M12.2 · 31.12.2026
+
+[Canlı kabul raporu](live-acceptance-report.md) · 32 senaryoda 31 başarılı, 1 başarısız (U1), 0 çalıştırılmadı. Otomatik testler 128/128 geçti.
+
+M12 sırasında bekleyen canlı kontrollerin güncel sonucu aşağıdadır. S06 ve S11 alan etiketleri kısaldı, S16 kullanıcı etiketi bölündü. TalkBack kurulumu ve yeniden doğrulama bekliyor. İkinci fiziksel cihaz yerine bağımsız istemciler kullanıldı. Kapsam yeniden ölçülmedi.
+
+## M12.3 — U1
+
+31.12.2026 · Mevcut 128 test ve test/accessibility_test.dart içindeki 6 yeni regresyon testi geçti (134/134). LCOV satır kapsamı 3338/3559 (%93,79). S06, S11 ve S16 görsel kontrolleri 320×640 üzerinde %160 ve %200 ölçekte geçti. TalkBack çalıştırılmadı. U1 kısmen doğrulandı.
+
+- `dart format lib test` tamamlandı. `flutter analyze` sorun bildirmedi.
+- `flutter test --coverage` sonrası coverage/lcov.info içindeki pozitif sayaçlı DA satırları toplam DA satırlarına bölündü.
+- `flutter build apk --debug` başarılı. Normal debug APK emülatöre kuruldu ve giriş ekranı açıldı.
+- [U1 kanıtları ve kapsam sınırları](live-acceptance-report.md#m123--u1).
+
+S11 ad → e-posta odak geçişi düzeltildi. Genişletilmiş altı widget testi uzun girişleri, klavye sırasını, Kaydet etiketini ve parola görünürlüğünü de kapsıyor.

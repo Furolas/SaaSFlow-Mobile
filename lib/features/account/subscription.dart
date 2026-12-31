@@ -34,25 +34,36 @@ class _SubscriptionState extends AccountState<SubscriptionScreen> {
     }
   }
 
+  Widget quotaLine(Resource r, String value) => SizedBox(
+    width: double.infinity,
+    child: Semantics(
+      container: true,
+      label: '${r.label}, $value',
+      excludeSemantics: true,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 12,
+        runSpacing: 4,
+        children: [Text(r.label), Text(value)],
+      ),
+    ),
+  );
   Widget meter(Resource r, Quota q) {
     final ratio = q.max == 0 ? 0.0 : q.used / q.max;
     return Padding(
       padding: const EdgeInsets.only(top: 20),
       child: Column(
         children: [
-          Row(
-            children: [
-              Expanded(child: Text(r.label)),
-              Text('${q.used} / ${q.max}  ·  %${(100 * ratio).round()}'),
-            ],
-          ),
+          quotaLine(r, '${q.used} / ${q.max}  ·  %${(100 * ratio).round()}'),
           const SizedBox(height: 8),
-          LinearProgressIndicator(
-            value: ratio.clamp(0, 1),
-            minHeight: 7,
-            borderRadius: BorderRadius.circular(8),
-            color: AppTheme.lime,
-            backgroundColor: Colors.white12,
+          ExcludeSemantics(
+            child: LinearProgressIndicator(
+              value: ratio.clamp(0, 1),
+              minHeight: 7,
+              borderRadius: BorderRadius.circular(8),
+              color: AppTheme.lime,
+              backgroundColor: Colors.white12,
+            ),
           ),
         ],
       ),
@@ -74,12 +85,7 @@ class _SubscriptionState extends AccountState<SubscriptionScreen> {
           for (final r in Resource.values)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Row(
-                children: [
-                  Expanded(child: Text(r.label)),
-                  Text('${plan.limits[r]}'),
-                ],
-              ),
+              child: quotaLine(r, '${plan.limits[r]}'),
             ),
           if (!active && canSwitch(user)) ...[
             const SizedBox(height: 16),

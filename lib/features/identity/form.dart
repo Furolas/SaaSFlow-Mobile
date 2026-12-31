@@ -60,6 +60,16 @@ class _EditorState extends ConsumerState<_Editor> {
   bool busy = false;
   String? error;
   final visible = <String>{};
+  final emailFocus = FocusNode();
+  final passwordFocus = FocusNode();
+  final repeatFocus = FocusNode();
+  @override
+  void dispose() {
+    emailFocus.dispose();
+    passwordFocus.dispose();
+    repeatFocus.dispose();
+    super.dispose();
+  }
 
   Future<void> save() async {
     if (busy || !form.currentState!.validate()) return;
@@ -128,67 +138,91 @@ class _EditorState extends ConsumerState<_Editor> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 22),
-                  TextFormField(
-                    initialValue: name,
-                    enabled: !busy,
-                    textCapitalization: TextCapitalization.words,
-                    decoration: const InputDecoration(
-                      labelText: 'Ad soyad',
-                      prefixIcon: Icon(Icons.person_outline),
-                      errorMaxLines: 3,
+                  LabeledField(
+                    'Ad soyad',
+                    child: TextFormField(
+                      initialValue: name,
+                      onFieldSubmitted: editing
+                          ? null
+                          : (_) => emailFocus.requestFocus(),
+                      textInputAction: editing
+                          ? TextInputAction.done
+                          : TextInputAction.next,
+                      enabled: !busy,
+                      textCapitalization: TextCapitalization.words,
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.person_outline),
+                        errorMaxLines: 3,
+                      ),
+                      onChanged: (s) => name = s,
+                      validator: (s) => customerFieldError('fullName', s ?? ''),
                     ),
-                    onChanged: (s) => name = s,
-                    validator: (s) => customerFieldError('fullName', s ?? ''),
                   ),
                   if (!editing) ...[
                     const SizedBox(height: 16),
-                    TextFormField(
-                      enabled: !busy,
-                      keyboardType: TextInputType.emailAddress,
-                      autocorrect: false,
-                      decoration: const InputDecoration(
-                        labelText: 'E-posta',
-                        prefixIcon: Icon(Icons.alternate_email),
-                        errorMaxLines: 3,
+                    LabeledField(
+                      'E-posta',
+                      child: TextFormField(
+                        enabled: !busy,
+                        focusNode: emailFocus,
+                        keyboardType: TextInputType.emailAddress,
+                        onFieldSubmitted: (_) => passwordFocus.requestFocus(),
+                        textInputAction: TextInputAction.next,
+                        autocorrect: false,
+                        decoration: const InputDecoration(
+                          prefixIcon: Icon(Icons.alternate_email),
+                          errorMaxLines: 3,
+                        ),
+                        onChanged: (s) => email = s,
+                        validator: (s) => email.trim().isEmpty
+                            ? 'E-posta adresi girin.'
+                            : customerFieldError('email', email),
                       ),
-                      onChanged: (s) => email = s,
-                      validator: (s) => email.trim().isEmpty
-                          ? 'E-posta adresi girin.'
-                          : customerFieldError('email', email),
                     ),
                     for (final label in ['Parola', 'Parola tekrar']) ...[
                       const SizedBox(height: 16),
-                      TextFormField(
-                        enabled: !busy,
-                        obscureText: !visible.contains(label),
-                        autocorrect: false,
-                        enableSuggestions: false,
-                        decoration: InputDecoration(
-                          labelText: label,
-                          errorMaxLines: 3,
-                          prefixIcon: const Icon(Icons.lock_outline),
-                          suffixIcon: IconButton(
-                            tooltip: visible.contains(label)
-                                ? 'Parolayı gizle'
-                                : 'Parolayı göster',
-                            icon: Icon(
-                              visible.contains(label)
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
+                      LabeledField(
+                        label,
+                        child: TextFormField(
+                          enabled: !busy,
+                          textInputAction: label == 'Parola'
+                              ? TextInputAction.next
+                              : TextInputAction.done,
+                          focusNode: label == 'Parola'
+                              ? passwordFocus
+                              : repeatFocus,
+                          onFieldSubmitted: label == 'Parola'
+                              ? (_) => repeatFocus.requestFocus()
+                              : null,
+                          obscureText: !visible.contains(label),
+                          autocorrect: false,
+                          enableSuggestions: false,
+                          decoration: InputDecoration(
+                            errorMaxLines: 3,
+                            prefixIcon: const Icon(Icons.lock_outline),
+                            suffixIcon: IconButton(
+                              tooltip: visible.contains(label)
+                                  ? '$label alanındaki metni gizle'
+                                  : '$label alanındaki metni göster',
+                              icon: Icon(
+                                visible.contains(label)
+                                    ? Icons.visibility_off_outlined
+                                    : Icons.visibility_outlined,
+                              ),
+                              onPressed: () => setState(() {
+                                if (!visible.remove(label)) visible.add(label);
+                              }),
                             ),
-                            onPressed: () => setState(() {
-                              if (!visible.remove(label)) visible.add(label);
-                            }),
                           ),
+                          onChanged: label == 'Parola'
+                              ? (s) => password = s
+                              : null,
+                          validator: (s) => label == 'Parola'
+                              ? validatePassword(s ?? '')
+                              : s == password
+                              ? null
+                              : 'Parolalar eşleşmiyor.',
                         ),
-                        onChanged: label == 'Parola'
-                            ? (s) => password = s
-                            : null,
-                        validator: (s) => label == 'Parola'
-                            ? validatePassword(s ?? '')
-                            : s == password
-                            ? null
-                            : 'Parolalar eşleşmiyor.',
                       ),
                     ],
                   ],

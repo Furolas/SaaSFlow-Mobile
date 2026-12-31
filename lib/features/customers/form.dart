@@ -94,31 +94,33 @@ class _EditorState extends ConsumerState<_Editor> {
     Widget field(String key, String label, IconData icon, TextInputType type) =>
         Padding(
           padding: const EdgeInsets.only(bottom: 18),
-          child: TextFormField(
-            initialValue: values[key],
-            enabled: !busy,
-            keyboardType: type,
-            textCapitalization: key == 'fullName'
-                ? TextCapitalization.words
-                : TextCapitalization.none,
-            textInputAction: key == 'phone'
-                ? TextInputAction.done
-                : TextInputAction.next,
-            onFieldSubmitted: key == 'phone' ? (_) => save() : null,
-            decoration: InputDecoration(
-              labelText: label,
-              prefixIcon: Icon(icon),
-              errorMaxLines: 3,
-              errorText: error?.fieldErrors
-                  .where((e) => e.field == key)
-                  .firstOrNull
-                  ?.message,
+          child: LabeledField(
+            label,
+            child: TextFormField(
+              initialValue: values[key],
+              enabled: !busy,
+              keyboardType: type,
+              textCapitalization: key == 'fullName'
+                  ? TextCapitalization.words
+                  : TextCapitalization.none,
+              textInputAction: key == 'phone'
+                  ? TextInputAction.done
+                  : TextInputAction.next,
+              onFieldSubmitted: key == 'phone' ? (_) => save() : null,
+              decoration: InputDecoration(
+                prefixIcon: Icon(icon),
+                errorMaxLines: 3,
+                errorText: error?.fieldErrors
+                    .where((e) => e.field == key)
+                    .firstOrNull
+                    ?.message,
+              ),
+              onChanged: (value) {
+                values[key] = value;
+                if (failure != null) setState(() => failure = null);
+              },
+              validator: (value) => customerFieldError(key, value ?? ''),
             ),
-            onChanged: (value) {
-              values[key] = value;
-              if (failure != null) setState(() => failure = null);
-            },
-            validator: (value) => customerFieldError(key, value ?? ''),
           ),
         );
     return PopScope(

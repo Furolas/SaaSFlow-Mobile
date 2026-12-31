@@ -45,3 +45,15 @@ Otomatik sütunu 128 testlik başarılı koşuya aittir. Dosyalar test/ altında
 | 14 | account | A16, R2–R4 |
 | 15 | dashboard, customers, leads | W5–W6, R5 |
 | 16 | account, design_preview ve modül widget testleri | U1–U4, R1–R5 |
+
+## M12.2 · 31.12.2026
+
+[Canlı kabul raporu](testing/live-acceptance-report.md) · 32 senaryoda 31 başarılı, 1 başarısız (U1), 0 çalıştırılmadı. Otomatik testler 128/128 geçti.
+
+Yukarıdaki M12 planının A01–A17, R1–R5 ve W1–W6 senaryoları geçti. FR-16 için U2–U4 geçti, U1 açık. E1–E9 kanıtları ve alt adım sınırlamaları canlı raporda.
+
+## M12.3 — U1
+
+31.12.2026 · FR-16 → S06, S11, S16 → test/accessibility_test.dart → [U1 yeniden denemesi](testing/live-acceptance-report.md#m123--u1). Mevcut 128 test ve test/accessibility_test.dart içindeki 6 yeni regresyon testi geçti (134/134). LCOV satır kapsamı 3338/3559 (%93,79). S06, S11 ve S16 görsel kontrolleri 320×640 üzerinde %160 ve %200 ölçekte geçti. TalkBack çalıştırılmadı. U1 kısmen doğrulandı. Sesli gezinme doğrulanana kadar tam erişilebilirlik kabulü açık.
+
+S11 ad → e-posta odak geçişi düzeltildi. Genişletilmiş altı widget testi uzun girişleri, klavye sırasını, Kaydet etiketini ve parola görünürlüğünü de kapsıyor.

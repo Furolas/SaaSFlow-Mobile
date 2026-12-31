@@ -242,3 +242,21 @@ class AppBottomNavigation extends StatelessWidget {
     ),
   );
 }
+
+/// Keep the full label outside the space reserved for the input and icons.
+class LabeledField extends StatelessWidget {
+  const LabeledField(this.label, {required this.child, super.key});
+  final String label;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      ExcludeSemantics(
+        child: Text(label, style: Theme.of(context).textTheme.titleSmall),
+      ),
+      const SizedBox(height: 8),
+      Semantics(label: label, child: child),
+    ],
+  );
+}
